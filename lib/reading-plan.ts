@@ -1,0 +1,81 @@
+export type Book = {
+  abbreviation: string;
+  name: string;
+  chapters: number;
+};
+
+export type ReadingState = Record<string, Record<number, boolean>>;
+
+export const oldTestamentBooks: Book[] = [
+  { abbreviation: "Gn", name: "Gênesis", chapters: 50 },
+  { abbreviation: "Ex", name: "Êxodo", chapters: 40 },
+  { abbreviation: "Lv", name: "Levítico", chapters: 27 },
+  { abbreviation: "Nm", name: "Números", chapters: 36 },
+  { abbreviation: "Dt", name: "Deuteronômio", chapters: 34 },
+  { abbreviation: "Js", name: "Josué", chapters: 24 },
+  { abbreviation: "Jz", name: "Juízes", chapters: 21 },
+  { abbreviation: "Rt", name: "Rute", chapters: 4 },
+  { abbreviation: "1Sm", name: "1 Samuel", chapters: 31 },
+  { abbreviation: "2Sm", name: "2 Samuel", chapters: 24 },
+  { abbreviation: "1Rs", name: "1 Reis", chapters: 22 },
+  { abbreviation: "2Rs", name: "2 Reis", chapters: 25 },
+  { abbreviation: "1Cr", name: "1 Crônicas", chapters: 29 },
+  { abbreviation: "2Cr", name: "2 Crônicas", chapters: 36 },
+  { abbreviation: "Ed", name: "Esdras", chapters: 10 },
+  { abbreviation: "Ne", name: "Neemias", chapters: 13 },
+  { abbreviation: "Et", name: "Ester", chapters: 10 },
+  { abbreviation: "Jó", name: "Jó", chapters: 42 },
+  { abbreviation: "Sl", name: "Salmos", chapters: 150 },
+  { abbreviation: "Pv", name: "Provérbios", chapters: 31 },
+  { abbreviation: "Ec", name: "Eclesiastes", chapters: 12 },
+  { abbreviation: "Ct", name: "Cânticos", chapters: 8 },
+  { abbreviation: "Is", name: "Isaías", chapters: 66 },
+  { abbreviation: "Jr", name: "Jeremias", chapters: 52 },
+  { abbreviation: "Lm", name: "Lamentações", chapters: 5 },
+  { abbreviation: "Ez", name: "Ezequiel", chapters: 48 },
+  { abbreviation: "Dn", name: "Daniel", chapters: 12 },
+  { abbreviation: "Os", name: "Oseias", chapters: 14 },
+  { abbreviation: "Jl", name: "Joel", chapters: 3 },
+  { abbreviation: "Am", name: "Amós", chapters: 9 },
+  { abbreviation: "Ob", name: "Obadias", chapters: 1 },
+  { abbreviation: "Jn", name: "Jonas", chapters: 4 },
+  { abbreviation: "Mq", name: "Miqueias", chapters: 7 },
+  { abbreviation: "Na", name: "Naum", chapters: 3 },
+  { abbreviation: "Hc", name: "Habacuque", chapters: 3 },
+  { abbreviation: "Sf", name: "Sofonias", chapters: 3 },
+  { abbreviation: "Ag", name: "Ageu", chapters: 2 },
+  { abbreviation: "Zc", name: "Zacarias", chapters: 14 },
+  { abbreviation: "Ml", name: "Malaquias", chapters: 4 },
+];
+
+export const newTestamentBooks: Book[] = [
+  { abbreviation: "Mt", name: "Mateus", chapters: 28 },
+  { abbreviation: "Mc", name: "Marcos", chapters: 16 },
+  { abbreviation: "Lc", name: "Lucas", chapters: 24 },
+  { abbreviation: "Jo", name: "João", chapters: 21 },
+  { abbreviation: "At", name: "Atos", chapters: 28 },
+  { abbreviation: "Rm", name: "Romanos", chapters: 16 },
+  { abbreviation: "1Co", name: "1 Coríntios", chapters: 16 },
+  { abbreviation: "2Co", name: "2 Coríntios", chapters: 13 },
+  { abbreviation: "Gl", name: "Gálatas", chapters: 6 },
+  { abbreviation: "Ef", name: "Efésios", chapters: 6 },
+  { abbreviation: "Fp", name: "Filipenses", chapters: 4 },
+  { abbreviation: "Cl", name: "Colossenses", chapters: 4 },
+  { abbreviation: "1Ts", name: "1 Tessalonicenses", chapters: 5 },
+  { abbreviation: "2Ts", name: "2 Tessalonicenses", chapters: 3 },
+  { abbreviation: "1Tm", name: "1 Timóteo", chapters: 6 },
+  { abbreviation: "2Tm", name: "2 Timóteo", chapters: 4 },
+  { abbreviation: "Tt", name: "Tito", chapters: 3 },
+  { abbreviation: "Fm", name: "Filemom", chapters: 1 },
+  { abbreviation: "Hb", name: "Hebreus", chapters: 13 },
+  { abbreviation: "Tg", name: "Tiago", chapters: 5 },
+  { abbreviation: "1Pe", name: "1 Pedro", chapters: 5 },
+  { abbreviation: "2Pe", name: "2 Pedro", chapters: 3 },
+  { abbreviation: "1Jo", name: "1 João", chapters: 5 },
+  { abbreviation: "2Jo", name: "2 João", chapters: 1 },
+  { abbreviation: "3Jo", name: "3 João", chapters: 1 },
+  { abbreviation: "Jd", name: "Judas", chapters: 1 },
+  { abbreviation: "Ap", name: "Apocalipse", chapters: 22 },
+];
+
+export const allBooks = [...oldTestamentBooks, ...newTestamentBooks];
