@@ -297,7 +297,7 @@ export default function Home() {
               </Button>
             </SheetTrigger>
             <SheetContent
-              className="gap-0 px-4 pb-4 border border-transparent sm:px-6 sm:pb-6"
+              className="gap-0 px-4 pb-4 border-none sm:px-6 sm:pb-6"
               showCloseButton={false}
             >
               <div className="flex h-12 items-center">
