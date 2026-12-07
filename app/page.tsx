@@ -129,7 +129,7 @@ function BookGrid({
             type="button"
             variant="outline"
             size="sm"
-            className="w-full"
+            className="h-9 w-full"
             aria-label={`Abrir ${book.name}`}
             title={book.name}
             onClick={() => onSelect(book)}
@@ -213,7 +213,7 @@ function BooksDrawer({
                   </AccordionTrigger>
                   <AccordionContent>
                     <div
-                      className="grid grid-cols-5 gap-2"
+                      className="grid grid-cols-5 gap-2 p-2"
                       aria-label={`Capítulos de ${book.name}`}
                     >
                       {Array.from({ length: book.chapters }, (_, index) => {
