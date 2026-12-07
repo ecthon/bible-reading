@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Settings02Icon from "@hugeicons/core-free-icons/Settings02Icon";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -18,7 +17,21 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { XIcon } from "@hugeicons/core-free-icons";
+import Menu09Icon from "@hugeicons/core-free-icons/Menu09Icon";
+import { ChevronLeft } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
 
 type Book = { abbreviation: string; name: string; chapters: number };
 
@@ -261,28 +274,108 @@ export default function Home() {
       <div className="mx-auto w-full max-w-md px-4 py-8 sm:max-w-xl sm:px-6 md:max-w-3xl md:px-8 lg:max-w-5xl lg:py-12">
         <header className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-0">
-            <h1 className="text-2xl font-bold">Plano de leitura</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-xl font-bold">Plano de leitura</h1>
+            <p className="text-sm text-muted-foreground">
               Continue seu plano de leitura anual
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-10 rounded-full bg-zinc-200/50 p-2 text-zinc-800 hover:bg-zinc-200/70 dark:bg-zinc-800/50 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
-            aria-label="Configurações"
-            type="button"
-          >
-            <HugeiconsIcon
-              icon={Settings02Icon}
-              size={24}
-              color="currentColor"
-              strokeWidth={2}
-            />
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-10 rounded-full bg-zinc-200/50 p-2 text-zinc-800 hover:bg-zinc-200/70 dark:bg-zinc-800/50 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
+                aria-label="Abrir menu"
+                type="button"
+              >
+                <HugeiconsIcon
+                  icon={Menu09Icon}
+                  size={24}
+                  color="currentColor"
+                  strokeWidth={2}
+                />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              className="gap-0 px-4 pb-4 border border-transparent sm:px-6 sm:pb-6"
+              showCloseButton={false}
+            >
+              <div className="flex h-12 items-center">
+                <SheetClose asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-10 text-zinc-500"
+                    aria-label="Voltar"
+                    type="button"
+                  >
+                    <ChevronLeft size={32} className="size-8 shrink-0" />
+                  </Button>
+                </SheetClose>
+              </div>
+              <section
+                aria-label="Perfil de Ecthon Almeida"
+                className="flex flex-1 flex-col items-center justify-center text-center"
+              >
+                <div
+                  aria-hidden="true"
+                  className="relative mb-8 flex size-16 items-center justify-center rounded-full border-[3px] border-indigo-500"
+                >
+                  <Avatar className="size-full">
+                    <AvatarImage src="/placeholder-user.jpg" />
+                    <AvatarFallback className="font-bold">EA</AvatarFallback>
+                  </Avatar>
+                </div>
+                <SheetHeader className="items-center gap-1 p-0 text-center">
+                  <SheetTitle className="text-2xl font-bold tracking-tight">
+                    Ecthon Almeida
+                  </SheetTitle>
+                  <SheetDescription className="sr-only">
+                    Perfil e código para adicionar amigos.
+                  </SheetDescription>
+                </SheetHeader>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  Seu ID
+                </p>
+                <Button className="flex gap-2 items-center justify-between mt-1 select-all rounded-full bg-muted px-3 py-1 font-mono text-sm font-medium">
+                  <code className="text-muted-foreground">
+                    #090420
+                  </code>
+                  <HugeiconsIcon
+                    icon={Copy01Icon}
+                    size={20}
+                    color="currentColor"
+                    strokeWidth={2}
+                    className="text-muted-foreground"
+                  />
+                </Button>
+              </section>
+              <SheetFooter className="gap-2 px-0 pb-0">
+                <nav aria-label="Navegação principal">
+                  <SheetClose asChild>
+                    <a
+                      href="#plano-de-leitura"
+                      className="block rounded-lg px-3 py-2 text-center text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Plano de leitura
+                    </a>
+                  </SheetClose>
+                </nav>
+                <p className="text-center text-xs text-muted-foreground">
+                  Disponível após implementar o login.
+                </p>
+                <Button variant="destructive" type="button" disabled>
+                  Sair do aplicativo
+                </Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
         </header>
 
-        <div className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600">
+        <div
+          id="plano-de-leitura"
+          className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600"
+        >
           <div className="flex flex-col gap-6">
             <BookGrid
               title="Antigo Testamento"
