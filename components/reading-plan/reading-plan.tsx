@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { ProfileMenu } from "@/components/reading-plan/profile-menu";
@@ -10,12 +11,54 @@ import {
   type Book,
   type ReadingState,
 } from "@/lib/reading-plan";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { fetchProgress, setChapterRead } from "@/lib/supabase/progress";
 
 export function ReadingPlan() {
   const [open, setOpen] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [expandedBook, setExpandedBook] = useState("");
   const [readChapters, setReadChapters] = useState<ReadingState>({});
+  const [user, setUser] = useState<User | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
+
+  const configured = isSupabaseConfigured();
+  const supabase = useMemo(
+    () => (configured ? createClient() : null),
+    [configured],
+  );
+
+  const loadProgress = useCallback(async () => {
+    if (!supabase) return;
+    try {
+      setReadChapters(await fetchProgress(supabase));
+      setSyncError(null);
+    } catch {
+      setSyncError("Não consegui carregar seu progresso salvo.");
+    }
+  }, [supabase]);
+
+  useEffect(() => {
+    if (!supabase) return;
+
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user);
+      if (data.user) void loadProgress();
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        void loadProgress();
+      } else {
+        setReadChapters({});
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [supabase, loadProgress]);
 
   function selectBook(book: Book) {
     setSelectedBook(book);
@@ -23,14 +66,45 @@ export function ReadingPlan() {
     setOpen(true);
   }
 
-  function toggleChapter(book: Book, chapter: number) {
+  async function toggleChapter(book: Book, chapter: number) {
+    const wasRead = readChapters[book.abbreviation]?.[chapter] ?? false;
+
+    // Atualiza a tela na hora; se salvar falhar, volta atrás.
     setReadChapters((current) => ({
       ...current,
       [book.abbreviation]: {
         ...current[book.abbreviation],
-        [chapter]: !(current[book.abbreviation]?.[chapter] ?? false),
+        [chapter]: !wasRead,
       },
     }));
+
+    if (!supabase || !user) return;
+
+    try {
+      await setChapterRead(
+        supabase,
+        user.id,
+        book.abbreviation,
+        chapter,
+        !wasRead,
+      );
+      setSyncError(null);
+    } catch {
+      setReadChapters((current) => ({
+        ...current,
+        [book.abbreviation]: {
+          ...current[book.abbreviation],
+          [chapter]: wasRead,
+        },
+      }));
+      setSyncError("Não consegui salvar. Verifique sua conexão e tente de novo.");
+    }
+  }
+
+  async function handleSignOut() {
+    await supabase?.auth.signOut();
+    setUser(null);
+    setReadChapters({});
   }
 
   return (
@@ -43,8 +117,23 @@ export function ReadingPlan() {
               Continue seu plano de leitura anual
             </p>
           </div>
-          <ProfileMenu />
+          <ProfileMenu user={user} onSignOut={handleSignOut} />
         </header>
+
+        {!user && (
+          <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
+            <a href="/login" className="font-medium underline underline-offset-4">
+              Entre ou crie uma conta
+            </a>{" "}
+            para salvar sua evolução e continuar de qualquer aparelho. Sem
+            conta, as marcações valem só nesta visita.
+          </p>
+        )}
+        {syncError && (
+          <p className="mt-6 rounded-2xl border border-red-200 p-4 text-sm text-red-700 dark:border-red-900 dark:text-red-300">
+            {syncError}
+          </p>
+        )}
 
         <div
           id="plano-de-leitura"
