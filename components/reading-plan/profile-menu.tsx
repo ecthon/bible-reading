@@ -1,5 +1,7 @@
+"use client";
+
+import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
 import Menu09Icon from "@hugeicons/core-free-icons/Menu09Icon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -15,7 +17,30 @@ import {
 } from "@/components/ui/sheet";
 import { ChevronLeft } from "lucide-react";
 
-export function ProfileMenu() {
+type ProfileMenuProps = {
+  user: User | null;
+  onSignOut: () => void;
+};
+
+function initials(user: User | null) {
+  const name =
+    (user?.user_metadata?.full_name as string | undefined) ??
+    user?.email ??
+    "";
+  const parts = name.replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean);
+  return parts
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined) ??
+    user?.email ??
+    "Visitante";
+  const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -52,7 +77,7 @@ export function ProfileMenu() {
           </SheetClose>
         </div>
         <section
-          aria-label="Perfil de Ecthon Almeida"
+          aria-label={`Perfil de ${displayName}`}
           className="flex flex-1 flex-col items-center justify-center text-center"
         >
           <div
@@ -60,29 +85,23 @@ export function ProfileMenu() {
             className="relative mb-8 flex size-16 items-center justify-center rounded-full border-[3px] border-indigo-500"
           >
             <Avatar className="size-full">
-              <AvatarImage src="/placeholder-user.jpg" />
-              <AvatarFallback className="font-bold">EA</AvatarFallback>
+              {avatarUrl && <AvatarImage src={avatarUrl} />}
+              <AvatarFallback className="font-bold">
+                {initials(user) || "?"}
+              </AvatarFallback>
             </Avatar>
           </div>
           <SheetHeader className="items-center gap-1 p-0 text-center">
             <SheetTitle className="text-2xl font-bold tracking-tight">
-              Ecthon Almeida
+              {displayName}
             </SheetTitle>
             <SheetDescription className="sr-only">
-              Perfil e código para adicionar amigos.
+              Perfil e conta do plano de leitura.
             </SheetDescription>
           </SheetHeader>
-          <p className="mt-3 text-xs text-muted-foreground">Seu ID</p>
-          <Button className="mt-1 flex items-center justify-between gap-2 select-all rounded-full bg-muted px-3 py-1 font-mono text-sm font-medium">
-            <code className="text-muted-foreground">#090420</code>
-            <HugeiconsIcon
-              icon={Copy01Icon}
-              size={20}
-              color="currentColor"
-              strokeWidth={2}
-              className="text-muted-foreground"
-            />
-          </Button>
+          {user?.email && (
+            <p className="mt-3 text-sm text-muted-foreground">{user.email}</p>
+          )}
         </section>
         <SheetFooter className="gap-2 px-0 pb-0">
           <nav aria-label="Navegação principal">
@@ -95,12 +114,15 @@ export function ProfileMenu() {
               </a>
             </SheetClose>
           </nav>
-          <p className="text-center text-xs text-muted-foreground">
-            Disponível após implementar o login.
-          </p>
-          <Button variant="destructive" type="button" disabled>
-            Sair do aplicativo
-          </Button>
+          {user ? (
+            <Button variant="destructive" type="button" onClick={onSignOut}>
+              Sair do aplicativo
+            </Button>
+          ) : (
+            <Button asChild type="button">
+              <a href="/login">Entrar ou criar conta</a>
+            </Button>
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>
