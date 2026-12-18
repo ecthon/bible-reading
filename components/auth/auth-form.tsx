@@ -18,9 +18,9 @@ export function AuthForm() {
     event.preventDefault();
     setBusy(true);
     setMessage(null);
-    const supabase = createClient();
 
     try {
+      const supabase = createClient();
       if (mode === "criar") {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -48,9 +48,12 @@ export function AuthForm() {
       router.refresh();
     } catch (error) {
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Algo deu errado. Tente de novo.",
+        error instanceof Error &&
+          error.message.includes("NEXT_PUBLIC_SUPABASE")
+          ? "O app está sem a configuração do banco neste deploy. Avise o responsável."
+          : error instanceof Error
+            ? error.message
+            : "Algo deu errado. Tente de novo.",
       );
     } finally {
       setBusy(false);
@@ -58,12 +61,16 @@ export function AuthForm() {
   }
 
   async function handleGoogle() {
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-    if (error) setMessage(error.message);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth/callback` },
+      });
+      if (error) setMessage(error.message);
+    } catch {
+      setMessage("O app está sem a configuração do banco neste deploy.");
+    }
   }
 
   const inputClass =
