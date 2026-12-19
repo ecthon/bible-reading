@@ -131,3 +131,29 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
     </section>
   );
 }
+
+export function ReadingStatsSummary({ readChapters, readDates }: ReadingStatsProps) {
+  const read =
+    countRead(oldTestamentBooks, readChapters) +
+    countRead(newTestamentBooks, readChapters);
+  const total =
+    totalChapters(oldTestamentBooks) + totalChapters(newTestamentBooks);
+  const percent = total ? (read / total) * 100 : 0;
+  const streak = currentStreak(readDates);
+  const percentLabel = percent
+    .toFixed(percent < 10 && percent > 0 ? 1 : 0)
+    .replace(".", ",");
+
+  return (
+    <p className="mt-6 text-sm text-muted-foreground">
+      <span className="font-semibold text-foreground">{percentLabel}%</span> da
+      Bíblia lida
+      {streak > 0 && (
+        <>
+          {" · "}
+          {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
+        </>
+      )}
+    </p>
+  );
+}
