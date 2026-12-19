@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { ProfileMenu } from "@/components/reading-plan/profile-menu";
+import { ReadingStats } from "@/components/reading-plan/reading-stats";
 import {
   newTestamentBooks,
   oldTestamentBooks,
@@ -19,6 +20,7 @@ export function ReadingPlan() {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [expandedBook, setExpandedBook] = useState("");
   const [readChapters, setReadChapters] = useState<ReadingState>({});
+  const [readDates, setReadDates] = useState<string[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
 
@@ -31,7 +33,9 @@ export function ReadingPlan() {
   const loadProgress = useCallback(async () => {
     if (!supabase) return;
     try {
-      setReadChapters(await fetchProgress(supabase));
+      const progress = await fetchProgress(supabase);
+      setReadChapters(progress.state);
+      setReadDates(progress.readDates);
       setSyncError(null);
     } catch {
       setSyncError("Não consegui carregar seu progresso salvo.");
@@ -54,6 +58,7 @@ export function ReadingPlan() {
         void loadProgress();
       } else {
         setReadChapters({});
+        setReadDates([]);
       }
     });
 
@@ -78,6 +83,9 @@ export function ReadingPlan() {
       },
     }));
 
+    if (!wasRead) {
+      setReadDates((current) => [...current, new Date().toISOString()]);
+    }
     if (!supabase || !user) return;
 
     try {
@@ -105,6 +113,7 @@ export function ReadingPlan() {
     await supabase?.auth.signOut();
     setUser(null);
     setReadChapters({});
+    setReadDates([]);
   }
 
   return (
@@ -133,6 +142,10 @@ export function ReadingPlan() {
           <p className="mt-6 rounded-2xl border border-red-200 p-4 text-sm text-red-700 dark:border-red-900 dark:text-red-300">
             {syncError}
           </p>
+        )}
+
+        {user && (
+          <ReadingStats readChapters={readChapters} readDates={readDates} />
         )}
 
         <div
