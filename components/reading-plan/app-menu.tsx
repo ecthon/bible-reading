@@ -6,6 +6,8 @@ import {
   Analytics01Icon,
   BookOpen01Icon,
   InformationCircleIcon,
+  Login01Icon,
+  Logout01Icon,
   Medal01Icon,
   Settings01Icon,
   UserGroupIcon,
@@ -29,6 +31,7 @@ type AppMenuProps = {
   user: User | null;
   view: AppView;
   onNavigate: (view: AppView) => void;
+  onSignOut: () => void;
   percentLabel: string;
 };
 
@@ -50,8 +53,8 @@ const tabs: { view: AppView; label: string; icon: typeof BookOpen01Icon }[] = [
 ];
 
 const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
-  { view: "configuracoes", label: "Configurações", icon: Settings01Icon },
   { view: "perfil", label: "Perfil", icon: UserIcon },
+  { view: "configuracoes", label: "Configurações", icon: Settings01Icon },
   { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
 
@@ -173,6 +176,36 @@ export function AppMenu({
         </p>
         <nav aria-label="Mais" className="mt-2 flex flex-col gap-1">
           {more.map(item)}
+          {user ? (
+            <SheetClose asChild>
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950"
+              >
+                <HugeiconsIcon
+                  icon={Logout01Icon}
+                  size={20}
+                  strokeWidth={1.8}
+                  className="shrink-0"
+                />
+                Sair
+              </button>
+            </SheetClose>
+          ) : (
+            <a
+              href="/login"
+              className="flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium transition hover:bg-zinc-50 dark:hover:bg-zinc-900"
+            >
+              <HugeiconsIcon
+                icon={Login01Icon}
+                size={20}
+                strokeWidth={1.8}
+                className="shrink-0"
+              />
+              Entrar
+            </a>
+          )}
         </nav>
 
         <div className="mt-auto flex items-center gap-3 pt-8">
