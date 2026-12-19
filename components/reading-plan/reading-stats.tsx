@@ -145,8 +145,8 @@ export function ReadingStatsSummary({ readChapters, readDates }: ReadingStatsPro
     .replace(".", ",");
 
   return (
-    <p className="mt-6 text-sm text-muted-foreground">
-      <span className="font-semibold text-foreground">{percentLabel}%</span> da
+    <p className="accent-bg mt-6 rounded-2xl bg-indigo-50 px-4 py-3 text-sm text-muted-foreground dark:bg-indigo-950">
+      <span className="text-base font-bold text-foreground">{percentLabel}%</span> da
       Bíblia lida
       {streak > 0 && (
         <>

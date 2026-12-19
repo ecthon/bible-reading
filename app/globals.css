@@ -51,3 +51,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+[data-accent="emerald"] .accent-bg { background-color: #ecfdf5; }
+[data-accent="amber"] .accent-bg { background-color: #fffbeb; }
+[data-accent="rose"] .accent-bg { background-color: #fff1f2; }

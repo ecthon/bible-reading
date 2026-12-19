@@ -1,0 +1,178 @@
+"use client";
+
+import type { User } from "@supabase/supabase-js";
+import {
+  BarChart3,
+  BookOpenCheck,
+  Info,
+  Medal,
+  Settings,
+  UserRound,
+  Users,
+} from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+export type AppView =
+  | "check"
+  | "estatisticas"
+  | "perfil"
+  | "configuracoes"
+  | "sobre";
+
+type AppMenuProps = {
+  user: User | null;
+  view: AppView;
+  onNavigate: (view: AppView) => void;
+  percentLabel: string;
+};
+
+function initials(user: User | null) {
+  const name =
+    (user?.user_metadata?.full_name as string | undefined) ??
+    user?.email ??
+    "";
+  return name
+    .replace(/@.*/, "")
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+const tabs: { view: AppView; label: string; icon: typeof BookOpenCheck }[] = [
+  { view: "check", label: "Check de leitura", icon: BookOpenCheck },
+  { view: "estatisticas", label: "Estatísticas", icon: BarChart3 },
+];
+
+const more: { view: AppView; label: string; icon: typeof Settings }[] = [
+  { view: "configuracoes", label: "Configurações", icon: Settings },
+  { view: "perfil", label: "Perfil", icon: UserRound },
+  { view: "sobre", label: "Sobre", icon: Info },
+];
+
+export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) {
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined) ??
+    user?.email ??
+    "Visitante";
+  const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
+
+  function item(
+    entry: { view: AppView; label: string; icon: typeof Settings },
+  ) {
+    const Icon = entry.icon;
+    const active = view === entry.view;
+    return (
+      <SheetClose asChild key={entry.view}>
+        <button
+          type="button"
+          onClick={() => onNavigate(entry.view)}
+          aria-current={active ? "page" : undefined}
+          className={`flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition ${
+            active
+              ? "bg-indigo-50 font-semibold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-100"
+              : "font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+          }`}
+        >
+          <Icon className="size-5 shrink-0" strokeWidth={1.8} />
+          {entry.label}
+        </button>
+      </SheetClose>
+    );
+  }
+
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 rounded-full p-0 ring-1 ring-zinc-200/80 transition hover:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-300 dark:ring-zinc-800 dark:hover:ring-indigo-900"
+          aria-label="Abrir menu"
+          type="button"
+        >
+          <Avatar className="size-full">
+            {avatarUrl && <AvatarImage src={avatarUrl} />}
+            <AvatarFallback className="bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              {initials(user) || "?"}
+            </AvatarFallback>
+          </Avatar>
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        side="left"
+        className="w-[85%] max-w-xs gap-0 px-4 pb-6"
+        showCloseButton={false}
+      >
+        <SheetTitle className="pt-4 text-xl font-bold tracking-tight">
+          Leitura da Bíblia
+        </SheetTitle>
+        <SheetDescription className="sr-only">
+          Menu principal do aplicativo.
+        </SheetDescription>
+
+        <p className="mt-6 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+          Abas
+        </p>
+        <nav aria-label="Abas" className="mt-2 flex flex-col gap-1">
+          {tabs.map(item)}
+          <button
+            type="button"
+            disabled
+            className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
+          >
+            <Medal className="size-5 shrink-0" strokeWidth={1.8} />
+            Medalhas
+            <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              EM BREVE
+            </span>
+          </button>
+          <button
+            type="button"
+            disabled
+            className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
+          >
+            <Users className="size-5 shrink-0" strokeWidth={1.8} />
+            Amigos
+            <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              EM BREVE
+            </span>
+          </button>
+        </nav>
+
+        <div className="mt-5 border-t border-zinc-100 dark:border-zinc-800" />
+        <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+          Mais
+        </p>
+        <nav aria-label="Mais" className="mt-2 flex flex-col gap-1">
+          {more.map(item)}
+        </nav>
+
+        <div className="mt-auto flex items-center gap-3 pt-8">
+          <Avatar className="size-10">
+            {avatarUrl && <AvatarImage src={avatarUrl} />}
+            <AvatarFallback className="bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              {initials(user) || "?"}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{displayName}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {user ? `${percentLabel}% da Bíblia lida` : "Sem conta"}
+            </p>
+          </div>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
