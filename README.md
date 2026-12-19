@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Leitura da Bíblia
 
-## Getting Started
+App de plano de leitura da Bíblia: acompanhe os livros do Antigo e do Novo Testamento e marque os capítulos lidos, com o progresso salvo na sua conta e sincronizado entre aparelhos.
 
-First, run the development server:
+**No ar:** https://bible-reading-gold.vercel.app/
+
+## O que já funciona (v0.1.0)
+
+- Lista dos livros do Antigo e do Novo Testamento, em português, com o número de capítulos de cada um
+- Marcação de capítulos lidos, livro a livro
+- Conta com e-mail e senha, com confirmação de e-mail ao criar a conta
+- Progresso salvo no banco e sincronizado entre aparelhos — marcou no celular, aparece no computador
+- Menu de perfil com avatar do usuário
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + React + TypeScript
+- Tailwind CSS + componentes shadcn/Radix
+- [Supabase](https://supabase.com) para autenticação e banco de dados (tabela `reading_progress`, uma linha por capítulo lido, com Row Level Security)
+- Deploy na [Vercel](https://vercel.com)
+
+O front-end e a integração com o Supabase vivem no mesmo projeto Next.js — não há um servidor de backend separado para manter.
+
+## Rodando localmente
+
+Pré-requisitos: Node.js e um projeto no Supabase com a tabela `reading_progress` criada.
+
+```bash
+npm install
+```
+
+Crie um arquivo `.env.local` na raiz do projeto:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua-chave-publicavel
+```
+
+Depois:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000 no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O deploy é feito na Vercel a partir deste repositório. As mesmas variáveis de ambiente (`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) precisam estar cadastradas no ambiente Production da Vercel, e qualquer alteração nelas exige um novo deploy para entrar no site publicado.
 
-## Learn More
+No Supabase, configure a Site URL e as Redirect URLs de autenticação para o domínio publicado, para que o link de confirmação de conta nova volte para o site (e não para `localhost`).
 
-To learn more about Next.js, take a look at the following resources:
+## Próximos passos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Login com Google
+- Estatísticas de leitura
