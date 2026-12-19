@@ -17,7 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { ReadingStats } from "@/components/reading-plan/reading-stats";
 import type { ReadingState } from "@/lib/reading-plan";
 
@@ -96,7 +96,7 @@ export function ProfileMenu({
               type="button"
               onClick={() => setView("perfil")}
             >
-              <ChevronLeft size={32} className="size-8 shrink-0" />
+              <HugeiconsIcon icon={ArrowLeft01Icon} size={20} />
             </Button>
           ) : (
             <SheetClose asChild>
@@ -107,7 +107,7 @@ export function ProfileMenu({
                 aria-label="Voltar"
                 type="button"
               >
-                <ChevronLeft size={32} className="size-8 shrink-0" />
+                <HugeiconsIcon icon={ArrowLeft01Icon} size={20} />
               </Button>
             </SheetClose>
           )}

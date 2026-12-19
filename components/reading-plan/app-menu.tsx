@@ -1,15 +1,16 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  BarChart3,
-  BookOpenCheck,
-  Info,
-  Medal,
-  Settings,
-  UserRound,
-  Users,
-} from "lucide-react";
+  Analytics01Icon,
+  BookOpen01Icon,
+  InformationCircleIcon,
+  Medal01Icon,
+  Settings01Icon,
+  UserGroupIcon,
+  UserIcon,
+} from "@hugeicons/core-free-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,15 +50,15 @@ function initials(user: User | null) {
     .join("");
 }
 
-const tabs: { view: AppView; label: string; icon: typeof BookOpenCheck }[] = [
-  { view: "check", label: "Check de leitura", icon: BookOpenCheck },
-  { view: "estatisticas", label: "Estatísticas", icon: BarChart3 },
+const tabs: { view: AppView; label: string; icon: typeof BookOpen01Icon }[] = [
+  { view: "check", label: "Check de leitura", icon: BookOpen01Icon },
+  { view: "estatisticas", label: "Estatísticas", icon: Analytics01Icon },
 ];
 
-const more: { view: AppView; label: string; icon: typeof Settings }[] = [
-  { view: "configuracoes", label: "Configurações", icon: Settings },
-  { view: "perfil", label: "Perfil", icon: UserRound },
-  { view: "sobre", label: "Sobre", icon: Info },
+const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
+  { view: "configuracoes", label: "Configurações", icon: Settings01Icon },
+  { view: "perfil", label: "Perfil", icon: UserIcon },
+  { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
 
 export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) {
@@ -68,7 +69,7 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
   const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
 
   function item(
-    entry: { view: AppView; label: string; icon: typeof Settings },
+    entry: { view: AppView; label: string; icon: typeof Settings01Icon },
   ) {
     const Icon = entry.icon;
     const active = view === entry.view;
@@ -84,7 +85,7 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
               : "font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
           }`}
         >
-          <Icon className="size-5 shrink-0" strokeWidth={1.8} />
+          <HugeiconsIcon icon={Icon} size={20} strokeWidth={1.8} className="shrink-0" />
           {entry.label}
         </button>
       </SheetClose>
@@ -131,7 +132,7 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
             disabled
             className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
           >
-            <Medal className="size-5 shrink-0" strokeWidth={1.8} />
+            <HugeiconsIcon icon={Medal01Icon} size={20} strokeWidth={1.8} className="shrink-0" />
             Medalhas
             <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
               EM BREVE
@@ -142,7 +143,7 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
             disabled
             className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
           >
-            <Users className="size-5 shrink-0" strokeWidth={1.8} />
+            <HugeiconsIcon icon={UserGroupIcon} size={20} strokeWidth={1.8} className="shrink-0" />
             Amigos
             <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
               EM BREVE
