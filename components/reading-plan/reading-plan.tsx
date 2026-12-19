@@ -133,7 +133,9 @@ export function ReadingPlan() {
           [chapter]: wasRead,
         },
       }));
-      setSyncError("Não consegui salvar. Verifique sua conexão e tente de novo.");
+      setSyncError(
+        "Não consegui salvar. Verifique sua conexão e tente de novo.",
+      );
     }
   }
 
@@ -144,10 +146,10 @@ export function ReadingPlan() {
         .length,
     0,
   );
-  const totalChaptersCount = [...oldTestamentBooks, ...newTestamentBooks].reduce(
-    (sum, book) => sum + book.chapters,
-    0,
-  );
+  const totalChaptersCount = [
+    ...oldTestamentBooks,
+    ...newTestamentBooks,
+  ].reduce((sum, book) => sum + book.chapters, 0);
   const percent = totalChaptersCount
     ? (totalRead / totalChaptersCount) * 100
     : 0;
@@ -208,7 +210,10 @@ export function ReadingPlan() {
 
         {!user && view === "check" && (
           <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
-            <a href="/login" className="font-medium underline underline-offset-4">
+            <a
+              href="/login"
+              className="font-medium underline underline-offset-4"
+            >
               Entre ou crie uma conta
             </a>{" "}
             para salvar sua evolução e continuar de qualquer aparelho. Sem
@@ -256,7 +261,10 @@ export function ReadingPlan() {
             <ReadingStats readChapters={readChapters} readDates={readDates} />
           ) : (
             <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
-              <a href="/login" className="font-medium underline underline-offset-4">
+              <a
+                href="/login"
+                className="font-medium underline underline-offset-4"
+              >
                 Entre na sua conta
               </a>{" "}
               para ver suas estatísticas.
@@ -267,7 +275,7 @@ export function ReadingPlan() {
           <section className="mt-6 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
             <Avatar className="mx-auto size-20">
               {avatarUrl && <AvatarImage src={avatarUrl} />}
-              <AvatarFallback className="bg-indigo-50 text-xl font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              <AvatarFallback className="accent-soft text-xl font-bold accent-text ">
                 {displayName.slice(0, 1).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -278,22 +286,20 @@ export function ReadingPlan() {
             {user && (
               <>
                 <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
-                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
-                      {percentLabel}%
+                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                    <p className="font-bold accent-text ">{percentLabel}%</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      da Bíblia
                     </p>
-                    <p className="text-[11px] text-muted-foreground">da Bíblia</p>
                   </div>
-                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
-                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
-                      {totalRead}
+                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                    <p className="font-bold accent-text ">{totalRead}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      capítulos
                     </p>
-                    <p className="text-[11px] text-muted-foreground">capítulos</p>
                   </div>
-                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
-                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
-                      {completedBooks}
-                    </p>
+                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                    <p className="font-bold accent-text ">{completedBooks}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {completedBooks === 1 ? "livro lido" : "livros lidos"}
                     </p>
@@ -310,7 +316,11 @@ export function ReadingPlan() {
               </>
             )}
             {!user && (
-              <Button asChild type="button" className="mt-6 h-11 w-full rounded-full">
+              <Button
+                asChild
+                type="button"
+                className="mt-6 h-11 w-full rounded-full"
+              >
                 <a href="/login">Entrar ou criar conta</a>
               </Button>
             )}
@@ -365,7 +375,10 @@ export function ReadingPlan() {
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
               Versão 0.3.0 ·{" "}
-              <a href="/privacidade" className="font-medium underline underline-offset-4">
+              <a
+                href="/privacidade"
+                className="font-medium underline underline-offset-4"
+              >
                 Política de privacidade
               </a>
             </p>

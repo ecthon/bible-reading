@@ -58,7 +58,7 @@ function ProgressBar({ value }: { value: number }) {
       aria-valuemax={100}
     >
       <div
-        className="h-full rounded-full bg-indigo-400 transition-all dark:bg-indigo-500"
+        className="h-full rounded-full accent-bar transition-all dark:accent-soft0"
         style={{ width: `${Math.min(100, value)}%` }}
       />
     </div>
@@ -90,7 +90,8 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
         </p>
       </div>
       <p className="mt-3 text-3xl font-bold tracking-tight">
-        {percent.toFixed(percent < 10 && percent > 0 ? 1 : 0).replace(".", ",")}%
+        {percent.toFixed(percent < 10 && percent > 0 ? 1 : 0).replace(".", ",")}
+        %
         <span className="ml-2 text-sm font-normal text-muted-foreground">
           da Bíblia lida
         </span>
@@ -121,10 +122,11 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2 text-sm">
-        <span className="rounded-full bg-indigo-50 px-3 py-1 font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-          {booksDone} {booksDone === 1 ? "livro concluído" : "livros concluídos"}
+        <span className="rounded-full accent-soft px-3 py-1 font-medium accent-text ">
+          {booksDone}{" "}
+          {booksDone === 1 ? "livro concluído" : "livros concluídos"}
         </span>
-        <span className="rounded-full bg-indigo-50 px-3 py-1 font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+        <span className="rounded-full accent-soft px-3 py-1 font-medium accent-text ">
           {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
         </span>
       </div>
@@ -132,7 +134,10 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
   );
 }
 
-export function ReadingStatsSummary({ readChapters, readDates }: ReadingStatsProps) {
+export function ReadingStatsSummary({
+  readChapters,
+  readDates,
+}: ReadingStatsProps) {
   const read =
     countRead(oldTestamentBooks, readChapters) +
     countRead(newTestamentBooks, readChapters);
@@ -145,9 +150,11 @@ export function ReadingStatsSummary({ readChapters, readDates }: ReadingStatsPro
     .replace(".", ",");
 
   return (
-    <p className="accent-bg mt-6 rounded-2xl bg-indigo-50 px-4 py-3 text-sm text-muted-foreground dark:bg-indigo-950">
-      <span className="text-base font-bold text-foreground">{percentLabel}%</span> da
-      Bíblia lida
+    <p className="mt-6 rounded-2xl accent-soft px-4 py-3 text-sm text-muted-foreground ">
+      <span className="text-base font-bold text-foreground">
+        {percentLabel}%
+      </span>{" "}
+      da Bíblia lida
       {streak > 0 && (
         <>
           {" · "}

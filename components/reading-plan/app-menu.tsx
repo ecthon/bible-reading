@@ -23,11 +23,7 @@ import {
 } from "@/components/ui/sheet";
 
 export type AppView =
-  | "check"
-  | "estatisticas"
-  | "perfil"
-  | "configuracoes"
-  | "sobre";
+  "check" | "estatisticas" | "perfil" | "configuracoes" | "sobre";
 
 type AppMenuProps = {
   user: User | null;
@@ -38,9 +34,7 @@ type AppMenuProps = {
 
 function initials(user: User | null) {
   const name =
-    (user?.user_metadata?.full_name as string | undefined) ??
-    user?.email ??
-    "";
+    (user?.user_metadata?.full_name as string | undefined) ?? user?.email ?? "";
   return name
     .replace(/@.*/, "")
     .split(/[\s._-]+/)
@@ -61,16 +55,23 @@ const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
   { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
 
-export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) {
+export function AppMenu({
+  user,
+  view,
+  onNavigate,
+  percentLabel,
+}: AppMenuProps) {
   const displayName =
     (user?.user_metadata?.full_name as string | undefined) ??
     user?.email ??
     "Visitante";
   const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
 
-  function item(
-    entry: { view: AppView; label: string; icon: typeof Settings01Icon },
-  ) {
+  function item(entry: {
+    view: AppView;
+    label: string;
+    icon: typeof Settings01Icon;
+  }) {
     const Icon = entry.icon;
     const active = view === entry.view;
     return (
@@ -81,11 +82,16 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
           aria-current={active ? "page" : undefined}
           className={`flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition ${
             active
-              ? "bg-indigo-50 font-semibold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-100"
+              ? "accent-soft font-semibold accent-text-strong "
               : "font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
           }`}
         >
-          <HugeiconsIcon icon={Icon} size={20} strokeWidth={1.8} className="shrink-0" />
+          <HugeiconsIcon
+            icon={Icon}
+            size={20}
+            strokeWidth={1.8}
+            className="shrink-0"
+          />
           {entry.label}
         </button>
       </SheetClose>
@@ -98,13 +104,13 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
         <Button
           variant="ghost"
           size="icon"
-          className="size-11 rounded-full p-0 ring-1 ring-zinc-200/80 transition hover:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-300 dark:ring-zinc-800 dark:hover:ring-indigo-900"
+          className="size-11 rounded-full p-0 ring-1 ring-zinc-200/80 transition focus-visible:ring-2 dark:ring-zinc-800 "
           aria-label="Abrir menu"
           type="button"
         >
           <Avatar className="size-full">
             {avatarUrl && <AvatarImage src={avatarUrl} />}
-            <AvatarFallback className="bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <AvatarFallback className="accent-soft text-sm font-bold accent-text ">
               {initials(user) || "?"}
             </AvatarFallback>
           </Avatar>
@@ -132,9 +138,14 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
             disabled
             className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
           >
-            <HugeiconsIcon icon={Medal01Icon} size={20} strokeWidth={1.8} className="shrink-0" />
+            <HugeiconsIcon
+              icon={Medal01Icon}
+              size={20}
+              strokeWidth={1.8}
+              className="shrink-0"
+            />
             Medalhas
-            <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <span className="ml-auto rounded-full accent-soft px-2 py-0.5 text-[10px] font-bold accent-text ">
               EM BREVE
             </span>
           </button>
@@ -143,9 +154,14 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
             disabled
             className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
           >
-            <HugeiconsIcon icon={UserGroupIcon} size={20} strokeWidth={1.8} className="shrink-0" />
+            <HugeiconsIcon
+              icon={UserGroupIcon}
+              size={20}
+              strokeWidth={1.8}
+              className="shrink-0"
+            />
             Amigos
-            <span className="ml-auto rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <span className="ml-auto rounded-full accent-soft px-2 py-0.5 text-[10px] font-bold accent-text ">
               EM BREVE
             </span>
           </button>
@@ -162,7 +178,7 @@ export function AppMenu({ user, view, onNavigate, percentLabel }: AppMenuProps) 
         <div className="mt-auto flex items-center gap-3 pt-8">
           <Avatar className="size-10">
             {avatarUrl && <AvatarImage src={avatarUrl} />}
-            <AvatarFallback className="bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <AvatarFallback className="accent-soft text-sm font-bold accent-text ">
               {initials(user) || "?"}
             </AvatarFallback>
           </Avatar>
