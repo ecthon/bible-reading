@@ -52,6 +52,84 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-[data-accent="emerald"] .accent-bg { background-color: #ecfdf5; }
-[data-accent="amber"] .accent-bg { background-color: #fffbeb; }
-[data-accent="rose"] .accent-bg { background-color: #fff1f2; }
+[data-accent="indigo"] {
+  --a50: #eef2ff;
+  --a100: #e0e7ff;
+  --a200: #c7d2fe;
+  --a300: #a5b4fc;
+  --a400: #818cf8;
+  --a500: #6366f1;
+  --a600: #4f46e5;
+  --a700: #4338ca;
+  --a900: #312e81;
+  --a950: #1e1b4b;
+}
+[data-accent="emerald"] {
+  --a50: #ecfdf5;
+  --a100: #d1fae5;
+  --a200: #a7f3d0;
+  --a300: #6ee7b7;
+  --a400: #34d399;
+  --a500: #10b981;
+  --a600: #059669;
+  --a700: #047857;
+  --a900: #064e3b;
+  --a950: #022c22;
+}
+[data-accent="amber"] {
+  --a50: #fffbeb;
+  --a100: #fef3c7;
+  --a200: #fde68a;
+  --a300: #fcd34d;
+  --a400: #fbbf24;
+  --a500: #f59e0b;
+  --a600: #d97706;
+  --a700: #b45309;
+  --a900: #78350f;
+  --a950: #451a03;
+}
+[data-accent="rose"] {
+  --a50: #fff1f2;
+  --a100: #ffe4e6;
+  --a200: #fecdd3;
+  --a300: #fda4af;
+  --a400: #fb7185;
+  --a500: #f43f5e;
+  --a600: #e11d48;
+  --a700: #be123c;
+  --a900: #881337;
+  --a950: #4c0519;
+}
+.accent-soft {
+  background-color: var(--a50);
+}
+.dark .accent-soft {
+  background-color: var(--a950);
+}
+.accent-soft-hover:hover {
+  background-color: var(--a100);
+}
+.accent-text {
+  color: var(--a700);
+}
+.dark .accent-text {
+  color: var(--a300);
+}
+.accent-text-strong {
+  color: var(--a900);
+}
+.dark .accent-text-strong {
+  color: var(--a100);
+}
+.accent-bar {
+  background-color: var(--a400);
+}
+.dark .accent-bar {
+  background-color: var(--a500);
+}
+.accent-border {
+  border-color: var(--a200);
+}
+.dark .accent-border {
+  border-color: var(--a900);
+}
