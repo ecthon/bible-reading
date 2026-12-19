@@ -208,6 +208,7 @@ export function ReadingPlan() {
             user={user}
             view={view}
             onNavigate={setView}
+            onSignOut={handleSignOut}
             percentLabel={percentLabel}
           />
         </header>
