@@ -47,16 +47,27 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="size-10 rounded-full bg-zinc-200/50 p-2 text-zinc-800 hover:bg-zinc-200/70 dark:bg-zinc-800/50 dark:text-zinc-200 dark:hover:bg-zinc-800/70"
-          aria-label="Abrir menu"
+          className="size-11 rounded-full p-0 ring-1 ring-zinc-200/80 transition hover:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-300 dark:ring-zinc-800 dark:hover:ring-indigo-900"
+          aria-label={user ? "Abrir menu do perfil" : "Abrir menu"}
           type="button"
         >
-          <HugeiconsIcon
-            icon={Menu09Icon}
-            size={24}
-            color="currentColor"
-            strokeWidth={2}
-          />
+          {user ? (
+            <Avatar className="size-full">
+              {avatarUrl && <AvatarImage src={avatarUrl} />}
+              <AvatarFallback className="bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                {initials(user) || "?"}
+              </AvatarFallback>
+            </Avatar>
+          ) : (
+            <span className="flex size-full items-center justify-center rounded-full bg-zinc-100 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+              <HugeiconsIcon
+                icon={Menu09Icon}
+                size={22}
+                color="currentColor"
+                strokeWidth={2}
+              />
+            </span>
+          )}
         </Button>
       </SheetTrigger>
       <SheetContent
