@@ -82,17 +82,17 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
         >
           <div
             aria-hidden="true"
-            className="relative mb-8 flex size-16 items-center justify-center rounded-full border-[3px] border-indigo-500"
+            className="relative mb-5 flex size-20 items-center justify-center rounded-full bg-indigo-50 ring-1 ring-indigo-100 dark:bg-indigo-950 dark:ring-indigo-900"
           >
             <Avatar className="size-full">
               {avatarUrl && <AvatarImage src={avatarUrl} />}
-              <AvatarFallback className="font-bold">
+              <AvatarFallback className="bg-transparent text-xl font-bold text-indigo-700 dark:text-indigo-300">
                 {initials(user) || "?"}
               </AvatarFallback>
             </Avatar>
           </div>
           <SheetHeader className="items-center gap-1 p-0 text-center">
-            <SheetTitle className="text-2xl font-bold tracking-tight">
+            <SheetTitle className="max-w-full truncate text-xl font-bold tracking-tight">
               {displayName}
             </SheetTitle>
             <SheetDescription className="sr-only">
@@ -100,7 +100,13 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
             </SheetDescription>
           </SheetHeader>
           {user?.email && (
-            <p className="mt-3 text-sm text-muted-foreground">{user.email}</p>
+            <p className="mt-1 max-w-full truncate text-sm text-muted-foreground">{user.email}</p>
+          )}
+          {user && (
+            <div className="mt-6 w-full max-w-xs rounded-2xl bg-zinc-50 px-4 py-3 text-left ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-800">
+              <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">Progresso</p>
+              <p className="mt-1 text-sm font-medium">Salvo e sincronizado entre aparelhos</p>
+            </div>
           )}
         </section>
         <SheetFooter className="gap-2 px-0 pb-0">
@@ -108,18 +114,18 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
             <SheetClose asChild>
               <a
                 href="#plano-de-leitura"
-                className="block rounded-lg px-3 py-2 text-center text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block rounded-2xl px-3 py-3 text-center text-sm font-medium ring-1 ring-zinc-100 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:ring-zinc-800 dark:hover:bg-zinc-900"
               >
                 Plano de leitura
               </a>
             </SheetClose>
           </nav>
           {user ? (
-            <Button variant="destructive" type="button" onClick={onSignOut}>
+            <Button variant="outline" type="button" onClick={onSignOut} className="h-11 rounded-full border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-950 dark:hover:bg-red-950">
               Sair do aplicativo
             </Button>
           ) : (
-            <Button asChild type="button">
+            <Button asChild type="button" className="h-11 rounded-full">
               <a href="/login">Entrar ou criar conta</a>
             </Button>
           )}
