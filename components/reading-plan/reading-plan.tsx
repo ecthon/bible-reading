@@ -36,6 +36,10 @@ export function ReadingPlan() {
     if (saved) setAccent(saved);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.accent = accent;
+  }, [accent]);
+
   function changeAccent(value: string) {
     setAccent(value);
     window.localStorage.setItem("accent", value);
