@@ -151,6 +151,11 @@ export function ReadingPlan() {
   const percent = totalChaptersCount
     ? (totalRead / totalChaptersCount) * 100
     : 0;
+  const completedBooks = [...oldTestamentBooks, ...newTestamentBooks].filter(
+    (book) =>
+      Object.values(readChapters[book.abbreviation] ?? {}).filter(Boolean)
+        .length >= book.chapters,
+  ).length;
   const percentLabel = percent
     .toFixed(percent < 10 && percent > 0 ? 1 : 0)
     .replace(".", ",");
@@ -287,9 +292,11 @@ export function ReadingPlan() {
                   </div>
                   <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
                     <p className="font-bold text-indigo-700 dark:text-indigo-300">
-                      Sincronizado
+                      {completedBooks}
                     </p>
-                    <p className="text-[11px] text-muted-foreground">progresso</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {completedBooks === 1 ? "livro lido" : "livros lidos"}
+                    </p>
                   </div>
                 </div>
                 <Button
