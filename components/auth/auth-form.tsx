@@ -4,7 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "radix-ui";
-import { MailCheckIcon } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Mail01Icon } from "@hugeicons/core-free-icons";
 import { createClient } from "@/lib/supabase/client";
 
 export function AuthForm() {
@@ -159,7 +160,7 @@ export function AuthForm() {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]" />
           <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-6 text-center shadow-xl outline-none dark:bg-zinc-900">
             <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950">
-              <MailCheckIcon className="size-7" />
+              <HugeiconsIcon icon={Mail01Icon} size={28} />
             </div>
             <Dialog.Title className="mt-4 text-lg font-bold">
               Confirme seu e-mail
