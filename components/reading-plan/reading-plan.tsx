@@ -4,8 +4,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
-import { ProfileMenu } from "@/components/reading-plan/profile-menu";
-import { ReadingStatsSummary } from "@/components/reading-plan/reading-stats";
+import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  ReadingStats,
+  ReadingStatsSummary,
+} from "@/components/reading-plan/reading-stats";
 import {
   newTestamentBooks,
   oldTestamentBooks,
@@ -23,6 +28,18 @@ export function ReadingPlan() {
   const [readDates, setReadDates] = useState<string[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [view, setView] = useState<AppView>("check");
+  const [accent, setAccent] = useState("indigo");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("accent");
+    if (saved) setAccent(saved);
+  }, []);
+
+  function changeAccent(value: string) {
+    setAccent(value);
+    window.localStorage.setItem("accent", value);
+  }
 
   const configured = isSupabaseConfigured();
   const supabase = useMemo(
@@ -120,6 +137,45 @@ export function ReadingPlan() {
     }
   }
 
+  const totalRead = [...oldTestamentBooks, ...newTestamentBooks].reduce(
+    (sum, book) =>
+      sum +
+      Object.values(readChapters[book.abbreviation] ?? {}).filter(Boolean)
+        .length,
+    0,
+  );
+  const totalChaptersCount = [...oldTestamentBooks, ...newTestamentBooks].reduce(
+    (sum, book) => sum + book.chapters,
+    0,
+  );
+  const percent = totalChaptersCount
+    ? (totalRead / totalChaptersCount) * 100
+    : 0;
+  const percentLabel = percent
+    .toFixed(percent < 10 && percent > 0 ? 1 : 0)
+    .replace(".", ",");
+  const displayName =
+    (user?.user_metadata?.full_name as string | undefined) ??
+    user?.email ??
+    "Visitante";
+  const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
+  const titles: Record<AppView, { title: string; subtitle: string }> = {
+    check: {
+      title: "Check de leitura",
+      subtitle: "Marque os capítulos que você já leu",
+    },
+    estatisticas: {
+      title: "Estatísticas",
+      subtitle: "Seu progresso de leitura",
+    },
+    perfil: { title: "Perfil", subtitle: "Seus dados e sua conta" },
+    configuracoes: {
+      title: "Configurações",
+      subtitle: "Deixe o app do seu jeito",
+    },
+    sobre: { title: "Sobre", subtitle: "O app e quem fez" },
+  };
+
   async function handleSignOut() {
     await supabase?.auth.signOut();
     setUser(null);
@@ -128,24 +184,24 @@ export function ReadingPlan() {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-accent={accent}>
       <div className="mx-auto w-full max-w-md px-4 py-8 sm:max-w-xl sm:px-6 md:max-w-3xl md:px-8 lg:max-w-5xl lg:py-12">
         <header className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-0">
-            <h1 className="text-xl font-bold">Plano de leitura</h1>
+            <h1 className="text-xl font-bold">{titles[view].title}</h1>
             <p className="text-sm text-muted-foreground">
-              Continue seu plano de leitura anual
+              {titles[view].subtitle}
             </p>
           </div>
-          <ProfileMenu
+          <AppMenu
             user={user}
-            onSignOut={handleSignOut}
-            readChapters={readChapters}
-            readDates={readDates}
+            view={view}
+            onNavigate={setView}
+            percentLabel={percentLabel}
           />
         </header>
 
-        {!user && (
+        {!user && view === "check" && (
           <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
             <a href="/login" className="font-medium underline underline-offset-4">
               Entre ou crie uma conta
@@ -160,27 +216,154 @@ export function ReadingPlan() {
           </p>
         )}
 
-        {user && (
-          <ReadingStatsSummary readChapters={readChapters} readDates={readDates} />
+        {view === "check" && (
+          <>
+            {user && (
+              <ReadingStatsSummary
+                readChapters={readChapters}
+                readDates={readDates}
+              />
+            )}
+            <div
+              id="check-de-leitura"
+              className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600"
+            >
+              <div className="flex flex-col gap-6">
+                <BookGrid
+                  title="Antigo Testamento"
+                  books={oldTestamentBooks}
+                  readChapters={readChapters}
+                  onSelect={selectBook}
+                />
+                <BookGrid
+                  title="Novo Testamento"
+                  books={newTestamentBooks}
+                  readChapters={readChapters}
+                  onSelect={selectBook}
+                />
+              </div>
+            </div>
+          </>
         )}
 
-        <div
-          id="plano-de-leitura"
-          className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600"
-        >
-          <div className="flex flex-col gap-6">
-            <BookGrid
-              title="Antigo Testamento"
-              books={oldTestamentBooks}
-              onSelect={selectBook}
-            />
-            <BookGrid
-              title="Novo Testamento"
-              books={newTestamentBooks}
-              onSelect={selectBook}
-            />
-          </div>
-        </div>
+        {view === "estatisticas" &&
+          (user ? (
+            <ReadingStats readChapters={readChapters} readDates={readDates} />
+          ) : (
+            <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
+              <a href="/login" className="font-medium underline underline-offset-4">
+                Entre na sua conta
+              </a>{" "}
+              para ver suas estatísticas.
+            </p>
+          ))}
+
+        {view === "perfil" && (
+          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
+            <Avatar className="mx-auto size-20">
+              {avatarUrl && <AvatarImage src={avatarUrl} />}
+              <AvatarFallback className="bg-indigo-50 text-xl font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                {displayName.slice(0, 1).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <h2 className="mt-4 text-xl font-bold">{displayName}</h2>
+            {user?.email && (
+              <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
+            )}
+            {user && (
+              <>
+                <div className="mt-5 grid grid-cols-3 gap-2 text-center">
+                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
+                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
+                      {percentLabel}%
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">da Bíblia</p>
+                  </div>
+                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
+                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
+                      {totalRead}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">capítulos</p>
+                  </div>
+                  <div className="rounded-2xl bg-indigo-50 px-2 py-3 dark:bg-indigo-950">
+                    <p className="font-bold text-indigo-700 dark:text-indigo-300">
+                      Sincronizado
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">progresso</p>
+                  </div>
+                </div>
+                <Button
+                  variant="outline"
+                  type="button"
+                  onClick={handleSignOut}
+                  className="mt-6 h-11 w-full rounded-full border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-950 dark:hover:bg-red-950"
+                >
+                  Sair do aplicativo
+                </Button>
+              </>
+            )}
+            {!user && (
+              <Button asChild type="button" className="mt-6 h-11 w-full rounded-full">
+                <a href="/login">Entrar ou criar conta</a>
+              </Button>
+            )}
+          </section>
+        )}
+
+        {view === "configuracoes" && (
+          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-600">
+            <h2 className="font-semibold">Cor de destaque</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Escolha a cor principal do app neste aparelho.
+            </p>
+            <div className="mt-4 flex gap-3">
+              {[
+                { value: "indigo", label: "Índigo", color: "#6366f1" },
+                { value: "emerald", label: "Verde", color: "#10b981" },
+                { value: "amber", label: "Âmbar", color: "#f59e0b" },
+                { value: "rose", label: "Rosa", color: "#f43f5e" },
+              ].map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => changeAccent(option.value)}
+                  aria-pressed={accent === option.value}
+                  className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium ring-1 transition ${
+                    accent === option.value
+                      ? "ring-2 ring-zinc-400"
+                      : "ring-zinc-100 hover:ring-zinc-200 dark:ring-zinc-800"
+                  }`}
+                >
+                  <span
+                    className="size-8 rounded-full"
+                    style={{ backgroundColor: option.color }}
+                  />
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {view === "sobre" && (
+          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-600">
+            <h2 className="font-semibold">Leitura da Bíblia</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Um check simples dos livros e capítulos que você já leu, com o
+              progresso salvo na sua conta e sincronizado entre aparelhos.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Feito por ecthon. Se o app te ajuda na leitura, em breve você
+              poderá apoiar a manutenção e o desenvolvimento por aqui.
+            </p>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Versão 0.3.0 ·{" "}
+              <a href="/privacidade" className="font-medium underline underline-offset-4">
+                Política de privacidade
+              </a>
+            </p>
+          </section>
+        )}
       </div>
       <BooksDrawer
         selectedBook={selectedBook}
