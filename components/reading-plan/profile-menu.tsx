@@ -125,18 +125,18 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
             <SheetClose asChild>
               <a
                 href="#plano-de-leitura"
-                className="block rounded-2xl px-3 py-3 text-center text-sm font-medium ring-1 ring-zinc-100 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:ring-zinc-800 dark:hover:bg-zinc-900"
+                className="block h-11 rounded-2xl px-3 py-3 text-center text-sm font-medium ring-1 ring-zinc-100 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:ring-zinc-800 dark:hover:bg-zinc-900"
               >
                 Plano de leitura
               </a>
             </SheetClose>
           </nav>
           {user ? (
-            <Button variant="outline" type="button" onClick={onSignOut} className="h-11 rounded-full border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-950 dark:hover:bg-red-950">
+            <Button variant="outline" type="button" onClick={onSignOut} className="h-11 rounded-2xl px-3 py-3 border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-950 dark:hover:bg-red-950">
               Sair do aplicativo
             </Button>
           ) : (
-            <Button asChild type="button" className="h-11 rounded-full">
+            <Button asChild type="button" className="h-11 px-3 py-3 rounded-2xl">
               <a href="/login">Entrar ou criar conta</a>
             </Button>
           )}
