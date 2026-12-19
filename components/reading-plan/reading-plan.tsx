@@ -5,7 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { ProfileMenu } from "@/components/reading-plan/profile-menu";
-import { ReadingStats } from "@/components/reading-plan/reading-stats";
+import { ReadingStatsSummary } from "@/components/reading-plan/reading-stats";
 import {
   newTestamentBooks,
   oldTestamentBooks,
@@ -85,6 +85,17 @@ export function ReadingPlan() {
 
     if (!wasRead) {
       setReadDates((current) => [...current, new Date().toISOString()]);
+    } else {
+      // Remove uma marca de hoje para a sequência refletir o desmarcar.
+      setReadDates((current) => {
+        const today = new Date().toDateString();
+        const index = current.findIndex(
+          (date) => new Date(date).toDateString() === today,
+        );
+        return index === -1
+          ? current
+          : [...current.slice(0, index), ...current.slice(index + 1)];
+      });
     }
     if (!supabase || !user) return;
 
@@ -126,7 +137,12 @@ export function ReadingPlan() {
               Continue seu plano de leitura anual
             </p>
           </div>
-          <ProfileMenu user={user} onSignOut={handleSignOut} />
+          <ProfileMenu
+            user={user}
+            onSignOut={handleSignOut}
+            readChapters={readChapters}
+            readDates={readDates}
+          />
         </header>
 
         {!user && (
@@ -145,7 +161,7 @@ export function ReadingPlan() {
         )}
 
         {user && (
-          <ReadingStats readChapters={readChapters} readDates={readDates} />
+          <ReadingStatsSummary readChapters={readChapters} readDates={readDates} />
         )}
 
         <div

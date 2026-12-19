@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Menu09Icon from "@hugeicons/core-free-icons/Menu09Icon";
@@ -16,10 +18,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ChevronLeft } from "lucide-react";
+import { ReadingStats } from "@/components/reading-plan/reading-stats";
+import type { ReadingState } from "@/lib/reading-plan";
 
 type ProfileMenuProps = {
   user: User | null;
   onSignOut: () => void;
+  readChapters: ReadingState;
+  readDates: string[];
 };
 
 function initials(user: User | null) {
@@ -34,7 +40,13 @@ function initials(user: User | null) {
     .join("");
 }
 
-export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
+export function ProfileMenu({
+  user,
+  onSignOut,
+  readChapters,
+  readDates,
+}: ProfileMenuProps) {
+  const [view, setView] = useState<"perfil" | "estatisticas">("perfil");
   const displayName =
     (user?.user_metadata?.full_name as string | undefined) ??
     user?.email ??
@@ -75,18 +87,38 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
         showCloseButton={false}
       >
         <div className="flex h-12 items-center">
-          <SheetClose asChild>
+          {view === "estatisticas" ? (
             <Button
               variant="ghost"
               size="icon"
               className="size-10 text-zinc-500"
-              aria-label="Voltar"
+              aria-label="Voltar ao perfil"
               type="button"
+              onClick={() => setView("perfil")}
             >
               <ChevronLeft size={32} className="size-8 shrink-0" />
             </Button>
-          </SheetClose>
+          ) : (
+            <SheetClose asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-10 text-zinc-500"
+                aria-label="Voltar"
+                type="button"
+              >
+                <ChevronLeft size={32} className="size-8 shrink-0" />
+              </Button>
+            </SheetClose>
+          )}
         </div>
+        {view === "estatisticas" ? (
+          <div className="flex-1 overflow-y-auto pb-2">
+            <h2 className="text-xl font-bold tracking-tight">Estatísticas</h2>
+            <ReadingStats readChapters={readChapters} readDates={readDates} />
+          </div>
+        ) : (
+          <>
         <section
           aria-label={`Perfil de ${displayName}`}
           className="flex flex-1 flex-col items-center justify-center text-center"
@@ -120,8 +152,19 @@ export function ProfileMenu({ user, onSignOut }: ProfileMenuProps) {
             </div>
           )}
         </section>
+          </>
+        )}
         <SheetFooter className="gap-2 px-0 pb-0">
-          <nav aria-label="Navegação principal">
+          <nav aria-label="Navegação principal" className="flex flex-col gap-2">
+            {user && view === "perfil" && (
+              <button
+                type="button"
+                onClick={() => setView("estatisticas")}
+                className="block w-full rounded-2xl px-3 py-3 text-center text-sm font-medium ring-1 ring-zinc-100 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:ring-zinc-800 dark:hover:bg-zinc-900"
+              >
+                Estatísticas
+              </button>
+            )}
             <SheetClose asChild>
               <a
                 href="#plano-de-leitura"
