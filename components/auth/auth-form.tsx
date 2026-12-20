@@ -78,7 +78,7 @@ export function AuthForm() {
   }
 
   const inputClass =
-    "h-11 w-full rounded-lg border border-zinc-200 bg-transparent px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-700";
+    "h-11 w-full rounded-lg border border-zinc-200 bg-transparent px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-zinc-700";
 
   return (
     <div className="w-full max-w-sm">
