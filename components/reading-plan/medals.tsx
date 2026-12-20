@@ -31,7 +31,7 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
             src={
               current.unlocked
                 ? current.medal.imagem
-                : "/medalhas/bloqueada.jpg"
+                : "/api/medalha/bloqueada"
             }
             alt={current.medal.nome}
             width={160}
@@ -62,7 +62,7 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
             }`}
           >
             <Image
-              src={unlocked ? medal.imagem : "/medalhas/bloqueada.jpg"}
+              src={unlocked ? medal.imagem : "/api/medalha/bloqueada"}
               alt={medal.nome}
               width={96}
               height={96}

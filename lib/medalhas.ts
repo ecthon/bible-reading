@@ -13,7 +13,7 @@ export const medals: Medal[] = [
   {
     id: "criacao",
     nome: "Criação",
-    imagem: "/medalhas/01-livro-genesis.jpg",
+    imagem: "/api/medalha/01-livro-genesis",
     descricao:
       "Celebra o princípio de todas as coisas, a criação do mundo e o início da história bíblica.",
     desbloqueio:
@@ -23,7 +23,7 @@ export const medals: Medal[] = [
   {
     id: "libertacao",
     nome: "Libertação",
-    imagem: "/medalhas/02-livro-exodo.jpg",
+    imagem: "/api/medalha/02-livro-exodo",
     descricao:
       "Representa a libertação do povo de Israel do Egito e a travessia do Mar Vermelho.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Êxodo.",
@@ -32,7 +32,7 @@ export const medals: Medal[] = [
   {
     id: "alianca",
     nome: "Aliança",
-    imagem: "/medalhas/03-livro-pentateuco.jpg",
+    imagem: "/api/medalha/03-livro-pentateuco",
     descricao:
       "Celebra a aliança entre Deus e seu povo, suas promessas e os fundamentos da Lei.",
     desbloqueio: "Concluir a leitura dos cinco livros do Pentateuco.",
@@ -41,7 +41,7 @@ export const medals: Medal[] = [
   {
     id: "coragem",
     nome: "Coragem",
-    imagem: "/medalhas/04-livro-josue.jpg",
+    imagem: "/api/medalha/04-livro-josue",
     descricao:
       "Representa a coragem de Josué e a confiança em Deus diante dos desafios.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Josué.",
@@ -50,7 +50,7 @@ export const medals: Medal[] = [
   {
     id: "redencao",
     nome: "Redenção",
-    imagem: "/medalhas/05-livro-rute.jpg",
+    imagem: "/api/medalha/05-livro-rute",
     descricao:
       "Simboliza a fidelidade, a providência e o resgate familiar na história de Rute e Boaz.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Rute.",
@@ -59,7 +59,7 @@ export const medals: Medal[] = [
   {
     id: "restauracao",
     nome: "Restauração",
-    imagem: "/medalhas/06-livro-neemias.jpg",
+    imagem: "/api/medalha/06-livro-neemias",
     descricao:
       "Celebra a perseverança e a reconstrução das muralhas de Jerusalém.",
     desbloqueio:
@@ -69,7 +69,7 @@ export const medals: Medal[] = [
   {
     id: "proposito",
     nome: "Propósito",
-    imagem: "/medalhas/07-livro-ester.jpg",
+    imagem: "/api/medalha/07-livro-ester",
     descricao:
       "Representa a missão de Ester e sua coragem para proteger seu povo.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Ester.",
@@ -78,7 +78,7 @@ export const medals: Medal[] = [
   {
     id: "paciencia",
     nome: "Paciência",
-    imagem: "/medalhas/08-livro-jo.jpg",
+    imagem: "/api/medalha/08-livro-jo",
     descricao:
       "Simboliza a perseverança e a esperança em Deus mesmo durante as provações.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Jó.",
@@ -87,7 +87,7 @@ export const medals: Medal[] = [
   {
     id: "louvor",
     nome: "Louvor",
-    imagem: "/medalhas/09-livro-salmos.jpg",
+    imagem: "/api/medalha/09-livro-salmos",
     descricao:
       "Celebra a adoração, as orações e os cânticos de gratidão a Deus.",
     desbloqueio: "Concluir a leitura de todos os salmos.",
@@ -96,7 +96,7 @@ export const medals: Medal[] = [
   {
     id: "sabedoria",
     nome: "Sabedoria",
-    imagem: "/medalhas/10-livro-proverbios.jpg",
+    imagem: "/api/medalha/10-livro-proverbios",
     descricao:
       "Representa a busca pela sabedoria e pela orientação divina nas decisões da vida.",
     desbloqueio:
@@ -106,7 +106,7 @@ export const medals: Medal[] = [
   {
     id: "reflexao",
     nome: "Reflexão",
-    imagem: "/medalhas/11-livro-eclesiastes.jpg",
+    imagem: "/api/medalha/11-livro-eclesiastes",
     descricao:
       "Convida à reflexão sobre o tempo, os ciclos da vida e o verdadeiro sentido da existência.",
     desbloqueio:
@@ -116,7 +116,7 @@ export const medals: Medal[] = [
   {
     id: "amor",
     nome: "Amor",
-    imagem: "/medalhas/12-livro-cantares.jpg",
+    imagem: "/api/medalha/12-livro-cantares",
     descricao:
       "Celebra a beleza do amor, a união e a reciprocidade expressas na poesia bíblica.",
     desbloqueio:
@@ -126,7 +126,7 @@ export const medals: Medal[] = [
   {
     id: "profecia",
     nome: "Profecia",
-    imagem: "/medalhas/13-livro-profeticos.jpg",
+    imagem: "/api/medalha/13-livro-profeticos",
     descricao:
       "Representa as mensagens, advertências e promessas transmitidas pelos profetas.",
     desbloqueio:
@@ -154,7 +154,7 @@ export const medals: Medal[] = [
   {
     id: "esperanca",
     nome: "Esperança",
-    imagem: "/medalhas/14-livro-isaias.jpg",
+    imagem: "/api/medalha/14-livro-isaias",
     descricao:
       "Simboliza a renovação das forças e a esperança nas promessas de Deus.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Isaías.",
@@ -163,7 +163,7 @@ export const medals: Medal[] = [
   {
     id: "arrependimento",
     nome: "Arrependimento",
-    imagem: "/medalhas/15-livro-jonas.jpg",
+    imagem: "/api/medalha/15-livro-jonas",
     descricao:
       "Representa o arrependimento, a misericórdia divina e a oportunidade de recomeçar.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Jonas.",
@@ -172,7 +172,7 @@ export const medals: Medal[] = [
   {
     id: "evangelho",
     nome: "Evangelho",
-    imagem: "/medalhas/16-livro-evangelhos.jpg",
+    imagem: "/api/medalha/16-livro-evangelhos",
     descricao:
       "Celebra as boas-novas e o conhecimento da vida, dos ensinamentos, da morte e da ressurreição de Jesus Cristo.",
     desbloqueio:
@@ -182,7 +182,7 @@ export const medals: Medal[] = [
   {
     id: "pentecostes",
     nome: "Pentecostes",
-    imagem: "/medalhas/17-livro-atos.jpg",
+    imagem: "/api/medalha/17-livro-atos",
     descricao:
       "Celebra a manifestação do Espírito Santo e a expansão da Igreja primitiva.",
     desbloqueio: "Concluir a leitura de todos os capítulos do livro de Atos.",
@@ -191,7 +191,7 @@ export const medals: Medal[] = [
   {
     id: "graca",
     nome: "Graça",
-    imagem: "/medalhas/18-livro-romanos.jpg",
+    imagem: "/api/medalha/18-livro-romanos",
     descricao:
       "Representa a graça de Deus concedida por meio de Jesus Cristo e a libertação do pecado.",
     desbloqueio:
@@ -201,7 +201,7 @@ export const medals: Medal[] = [
   {
     id: "unidade",
     nome: "Unidade",
-    imagem: "/medalhas/19-livro-efesios.jpg",
+    imagem: "/api/medalha/19-livro-efesios",
     descricao:
       "Simboliza a comunhão, o amor fraternal e a unidade do corpo de Cristo.",
     desbloqueio:
@@ -211,7 +211,7 @@ export const medals: Medal[] = [
   {
     id: "alegria",
     nome: "Alegria",
-    imagem: "/medalhas/20-livro-filipenses.jpg",
+    imagem: "/api/medalha/20-livro-filipenses",
     descricao:
       "Celebra a alegria no Senhor, a gratidão e o contentamento mesmo nas dificuldades.",
     desbloqueio:
@@ -221,7 +221,7 @@ export const medals: Medal[] = [
   {
     id: "fe",
     nome: "Fé",
-    imagem: "/medalhas/21-livro-hebreus.jpg",
+    imagem: "/api/medalha/21-livro-hebreus",
     descricao:
       "Representa a confiança nas promessas de Deus e a firmeza da fé diante das adversidades.",
     desbloqueio:
@@ -231,7 +231,7 @@ export const medals: Medal[] = [
   {
     id: "revelacao",
     nome: "Revelação",
-    imagem: "/medalhas/22-livro-apocalipse.jpg",
+    imagem: "/api/medalha/22-livro-apocalipse",
     descricao:
       "Simboliza os mistérios revelados, a vitória do Cordeiro e a esperança da vida eterna.",
     desbloqueio:
@@ -241,7 +241,7 @@ export const medals: Medal[] = [
   {
     id: "promessa",
     nome: "Promessa",
-    imagem: "/medalhas/23-livro-antigo-testamento.jpg",
+    imagem: "/api/medalha/23-livro-antigo-testamento",
     descricao:
       "Celebra a jornada pelas origens, alianças, leis, histórias, poemas e profecias do Antigo Testamento.",
     desbloqueio: "Concluir a leitura de todos os livros do Antigo Testamento.",
@@ -290,7 +290,7 @@ export const medals: Medal[] = [
   {
     id: "salvacao",
     nome: "Salvação",
-    imagem: "/medalhas/24-livro-novo-testamento.jpg",
+    imagem: "/api/medalha/24-livro-novo-testamento",
     descricao:
       "Celebra a mensagem da salvação, a vida e a ressurreição de Jesus Cristo e a esperança da vida eterna.",
     desbloqueio: "Concluir a leitura de todos os livros do Novo Testamento.",

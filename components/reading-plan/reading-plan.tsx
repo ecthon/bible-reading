@@ -280,7 +280,6 @@ export function ReadingPlan() {
 
         {view === "medalhas" && (
           <section aria-label="Medalhas">
-            <h2 className="mb-3 text-lg font-bold">Medalhas</h2>
             <Medals readChapters={readChapters} />
           </section>
         )}
