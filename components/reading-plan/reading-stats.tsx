@@ -81,7 +81,7 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
   return (
     <section
       aria-label="Estatísticas de leitura"
-      className="mt-6 rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600"
+      className="mt-6 rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-800"
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-base font-semibold">Sua leitura</h2>

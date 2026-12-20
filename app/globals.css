@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --background: #ffffff;
   --foreground: #171717;
   --popover: #ffffff;
@@ -21,6 +21,27 @@
   --input: #e5e5e5;
   --ring: #737373;
   --radius: 0.625rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --popover: #171717;
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-foreground: #171717;
+    --secondary: #262626;
+    --secondary-foreground: #fafafa;
+    --muted: #262626;
+    --muted-foreground: #a3a3a3;
+    --accent: #262626;
+    --accent-foreground: #fafafa;
+    --destructive: #ef4444;
+    --border: #262626;
+    --input: #262626;
+    --ring: #a3a3a3;
+  }
 }
 
 @theme inline {
@@ -103,33 +124,38 @@ body {
 .accent-soft {
   background-color: var(--a50);
 }
-.dark .accent-soft {
-  background-color: var(--a950);
-}
 .accent-soft-hover:hover {
   background-color: var(--a100);
 }
 .accent-text {
   color: var(--a700);
 }
-.dark .accent-text {
-  color: var(--a300);
-}
 .accent-text-strong {
   color: var(--a900);
-}
-.dark .accent-text-strong {
-  color: var(--a100);
 }
 .accent-bar {
   background-color: var(--a400);
 }
-.dark .accent-bar {
-  background-color: var(--a500);
-}
 .accent-border {
   border-color: var(--a200);
 }
-.dark .accent-border {
-  border-color: var(--a900);
+@media (prefers-color-scheme: dark) {
+  .accent-soft {
+    background-color: var(--a950);
+  }
+  .accent-soft-hover:hover {
+    background-color: var(--a900);
+  }
+  .accent-text {
+    color: var(--a300);
+  }
+  .accent-text-strong {
+    color: var(--a100);
+  }
+  .accent-bar {
+    background-color: var(--a500);
+  }
+  .accent-border {
+    border-color: var(--a900);
+  }
 }

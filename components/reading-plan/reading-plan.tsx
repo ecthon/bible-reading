@@ -238,7 +238,7 @@ export function ReadingPlan() {
         </header>
 
         {!user && view === "check" && (
-          <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
+          <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-800">
             <a
               href="/login"
               className="font-medium underline underline-offset-4"
@@ -265,7 +265,7 @@ export function ReadingPlan() {
             )}
             <div
               id="check-de-leitura"
-              className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-600"
+              className="mt-8 w-full rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-800"
             >
               <div className="flex flex-col gap-6">
                 <BookGrid
@@ -289,7 +289,7 @@ export function ReadingPlan() {
           (user ? (
             <ReadingStats readChapters={readChapters} readDates={readDates} />
           ) : (
-            <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-600">
+            <p className="mt-6 rounded-2xl border border-zinc-200 p-4 text-sm dark:border-zinc-800">
               <a
                 href="/login"
                 className="font-medium underline underline-offset-4"
@@ -316,7 +316,7 @@ export function ReadingPlan() {
             <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={1.8} />
             Voltar
           </button>
-          <section className="mt-4 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
+          <section className="mt-4 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-800">
             <Avatar className="mx-auto size-20">
               {avatarUrl && <AvatarImage src={avatarUrl} />}
               <AvatarFallback className="accent-soft text-xl font-bold accent-text ">
@@ -373,7 +373,7 @@ export function ReadingPlan() {
         )}
 
         {view === "configuracoes" && (
-          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-600">
+          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
             <h2 className="font-semibold">Cor de destaque</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Escolha a cor principal do app neste aparelho.
@@ -408,7 +408,7 @@ export function ReadingPlan() {
         )}
 
         {view === "sobre" && (
-          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-600">
+          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
             <h2 className="font-semibold">Leitura da Bíblia</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Um check simples dos livros e capítulos que você já leu, com o
