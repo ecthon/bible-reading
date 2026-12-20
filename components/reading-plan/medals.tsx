@@ -26,7 +26,7 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
       </div>
 
       {current ? (
-        <div className="rounded-3xl border p-5 text-center">
+        <div className="rounded-3xl bg-zinc-50 p-5 text-center dark:bg-zinc-900">
           <Image
             src={
               current.unlocked
@@ -57,8 +57,8 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
             type="button"
             onClick={() => setSelected(selected === medal.id ? null : medal.id)}
             aria-pressed={selected === medal.id}
-            className={`flex flex-col items-center gap-1 rounded-3xl border p-2 transition ${
-              selected === medal.id ? "accent-border ring-1" : ""
+            className={`flex flex-col items-center gap-1 rounded-3xl bg-zinc-50 p-2 transition dark:bg-zinc-900 ${
+              selected === medal.id ? "accent-soft ring-1 accent-border" : ""
             }`}
           >
             <Image
