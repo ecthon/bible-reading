@@ -333,7 +333,7 @@ export function medalProgress(medal: Medal, readChapters: ReadingState) {
     const book = allBooks.find((b) => b.name === name);
     if (!book) continue;
     total += book.chapters;
-    read += readChapters[book.abbreviation]?.length ?? 0;
+    read += Object.keys(readChapters[book.abbreviation] ?? {}).length;
   }
   return { read, total, unlocked: total > 0 && read >= total };
 }

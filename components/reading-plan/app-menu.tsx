@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/sheet";
 
 export type AppView =
-  "check" | "estatisticas" | "perfil" | "configuracoes" | "sobre";
+  "check" | "estatisticas" | "medalhas" | "perfil" | "configuracoes" | "sobre";
 
 type AppMenuProps = {
   user: User | null;
@@ -63,7 +63,7 @@ export function AppMenu({
   user,
   view,
   onNavigate,
-  percentLabel,
+  onSignOut, percentLabel,
 }: AppMenuProps) {
   const displayName =
     (user?.user_metadata?.full_name as string | undefined) ??
