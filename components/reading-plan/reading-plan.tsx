@@ -276,6 +276,13 @@ export function ReadingPlan() {
             </p>
           ))}
 
+        {view === "medalhas" && (
+          <section aria-label="Medalhas">
+            <h2 className="mb-3 text-lg font-bold">Medalhas</h2>
+            <Medals readChapters={readChapters} />
+          </section>
+        )}
+
         {view === "perfil" && (
           <section className="mt-6 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
             <Avatar className="mx-auto size-20">
