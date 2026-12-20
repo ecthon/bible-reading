@@ -23,7 +23,7 @@ O front-end e a integração com o Supabase vivem no mesmo projeto Next.js — n
 
 ## Rodando localmente
 
-Pré-requisitos: Node.js e um projeto no Supabase com a tabela `reading_progress` criada.
+Pré-requisitos: Node.js 26 LTS e um projeto no Supabase com a tabela `reading_progress` criada.
 
 ```bash
 npm install
