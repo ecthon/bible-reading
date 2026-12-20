@@ -179,6 +179,7 @@ export function ReadingPlan() {
       title: "Estatísticas",
       subtitle: "Seu progresso de leitura",
     },
+    medalhas: { title: "Medalhas", subtitle: "Suas conquistas de leitura" },
     perfil: { title: "Perfil", subtitle: "Seus dados e sua conta" },
     configuracoes: {
       title: "Configurações",
