@@ -217,12 +217,12 @@ export function ReadingPlan() {
             </Avatar>
           </button>
           <div className="flex min-w-0 flex-col gap-0">
-            <p className="text-sm text-muted-foreground">
-              {titles[view].subtitle}
-            </p>
             <h1 className="truncate text-xl font-bold">
               {titles[view].title}
             </h1>
+            <p className="text-sm text-muted-foreground">
+              {titles[view].subtitle}
+            </p>
           </div>
           <div className="ml-auto">
           <AppMenu
