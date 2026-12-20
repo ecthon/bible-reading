@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "radix-ui";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Mail01Icon } from "@hugeicons/core-free-icons";
+import { Mail01Icon, ViewIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
 import { createClient } from "@/lib/supabase/client";
 
 export function AuthForm() {
   const router = useRouter();
   const [mode, setMode] = useState<"entrar" | "criar">("entrar");
   const [name, setName] = useState("");
+  const [surname, setSurname] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export function AuthForm() {
           email,
           password,
           options: {
-            data: { full_name: name },
+            data: { full_name: `${name.trim()} ${surname.trim()}`.trim(), first_name: name.trim(), last_name: surname.trim() },
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         });
@@ -89,14 +91,24 @@ export function AuthForm() {
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3">
         {mode === "criar" && (
-          <input
-            className={inputClass}
-            placeholder="Seu nome"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            autoComplete="name"
-            required
-          />
+          <div className="grid grid-cols-2 gap-3">
+            <input
+              className={inputClass}
+              placeholder="Nome"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              autoComplete="given-name"
+              required
+            />
+            <input
+              className={inputClass}
+              placeholder="Sobrenome"
+              value={surname}
+              onChange={(event) => setSurname(event.target.value)}
+              autoComplete="family-name"
+              required
+            />
+          </div>
         )}
         <input
           className={inputClass}
@@ -107,9 +119,10 @@ export function AuthForm() {
           autoComplete="email"
           required
         />
+        <div className="relative">
         <input
-          className={inputClass}
-          type="password"
+          className={`${inputClass} pr-11`}
+          type={showPassword ? "text" : "password"}
           placeholder="Senha"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
@@ -119,6 +132,15 @@ export function AuthForm() {
           minLength={6}
           required
         />
+        <button
+          type="button"
+          onClick={() => setShowPassword((v) => !v)}
+          aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+          className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:text-foreground"
+        >
+          <HugeiconsIcon icon={showPassword ? ViewOffIcon : ViewIcon} size={20} strokeWidth={1.8} />
+        </button>
+        </div>
         {message && (
           <p className="text-sm text-muted-foreground" role="status">
             {message}
