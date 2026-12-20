@@ -81,11 +81,10 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
           type="button"
           onClick={() => onNavigate(entry.view)}
           aria-current={active ? "page" : undefined}
-          className={`flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition ${
-            active
-              ? "accent-soft font-semibold accent-text-strong "
-              : "font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
-          }`}
+          className={`flex w-full items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] transition ${active
+            ? "accent-soft font-semibold accent-text-strong "
+            : "font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900"
+            }`}
         >
           <HugeiconsIcon
             icon={Icon}
@@ -114,7 +113,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
       </SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[85%] max-w-xs gap-0 px-4 pb-6"
+        className="w-[85%] max-w-xs gap-0 px-4 pb-6 border border-transparent"
         showCloseButton={false}
       >
         <SheetTitle className="pt-4 text-xl font-bold tracking-tight">
