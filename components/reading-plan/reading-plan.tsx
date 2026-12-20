@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { Medals } from "@/components/reading-plan/medals";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
@@ -305,7 +307,16 @@ export function ReadingPlan() {
         )}
 
         {view === "perfil" && (
-          <section className="mt-6 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
+          <>
+          <button
+            type="button"
+            onClick={() => setView("check")}
+            className="mt-6 flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-foreground"
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={1.8} />
+            Voltar
+          </button>
+          <section className="mt-4 rounded-2xl border border-zinc-200 p-5 text-center dark:border-zinc-600">
             <Avatar className="mx-auto size-20">
               {avatarUrl && <AvatarImage src={avatarUrl} />}
               <AvatarFallback className="accent-soft text-xl font-bold accent-text ">
@@ -358,6 +369,7 @@ export function ReadingPlan() {
               </Button>
             )}
           </section>
+          </>
         )}
 
         {view === "configuracoes" && (
