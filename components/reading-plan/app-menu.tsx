@@ -57,7 +57,6 @@ const tabs: { view: AppView; label: string; icon: typeof BookOpen01Icon }[] = [
 ];
 
 const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
-  { view: "perfil", label: "Perfil", icon: UserIcon },
   { view: "configuracoes", label: "Configurações", icon: Settings01Icon },
   { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
