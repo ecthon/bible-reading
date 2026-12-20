@@ -113,7 +113,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
       </SheetTrigger>
       <SheetContent
         side="left"
-        className="w-[85%] max-w-xs gap-0 px-4 pb-6 border border-transparent"
+        className="w-[85%] max-w-xs gap-0 px-4 pb-6 border-none rounded-r-2xl"
         showCloseButton={false}
       >
         <SheetTitle className="pt-4 text-xl font-bold tracking-tight">
