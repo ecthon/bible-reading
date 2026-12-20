@@ -30,6 +30,7 @@ export function ReadingPlan() {
   const [user, setUser] = useState<User | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [view, setView] = useState<AppView>("check");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [accent, setAccent] = useState("indigo");
 
   useEffect(() => {
@@ -199,20 +200,39 @@ export function ReadingPlan() {
   return (
     <main className="min-h-screen" data-accent={accent}>
       <div className="mx-auto w-full max-w-md px-4 py-8 sm:max-w-xl sm:px-6 md:max-w-3xl md:px-8 lg:max-w-5xl lg:py-12">
-        <header className="flex w-full items-center justify-between">
-          <div className="flex flex-col gap-0">
-            <h1 className="text-xl font-bold">{titles[view].title}</h1>
+        <header className="flex w-full items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setView("perfil")}
+            aria-label="Abrir perfil"
+            className="shrink-0 rounded-full ring-1 ring-zinc-200/80 transition focus-visible:ring-2 dark:ring-zinc-800"
+          >
+            <Avatar className="size-12">
+              {avatarUrl && <AvatarImage src={avatarUrl} />}
+              <AvatarFallback className="accent-soft text-base font-bold accent-text">
+                {displayName.slice(0, 1).toUpperCase() || "?"}
+              </AvatarFallback>
+            </Avatar>
+          </button>
+          <div className="flex min-w-0 flex-col gap-0">
             <p className="text-sm text-muted-foreground">
               {titles[view].subtitle}
             </p>
+            <h1 className="truncate text-xl font-bold">
+              {titles[view].title}
+            </h1>
           </div>
+          <div className="ml-auto">
           <AppMenu
+            open={menuOpen}
+            onOpenChange={setMenuOpen}
             user={user}
             view={view}
             onNavigate={setView}
             onSignOut={handleSignOut}
             percentLabel={percentLabel}
           />
+          </div>
         </header>
 
         {!user && view === "check" && (

@@ -9,6 +9,7 @@ import {
   Login01Icon,
   Logout01Icon,
   Medal01Icon,
+  Menu01Icon,
   Settings01Icon,
   UserGroupIcon,
   UserIcon,
@@ -28,6 +29,8 @@ export type AppView =
   "check" | "estatisticas" | "medalhas" | "perfil" | "configuracoes" | "sobre";
 
 type AppMenuProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   user: User | null;
   view: AppView;
   onNavigate: (view: AppView) => void;
@@ -59,12 +62,7 @@ const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
   { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
 
-export function AppMenu({
-  user,
-  view,
-  onNavigate,
-  onSignOut, percentLabel,
-}: AppMenuProps) {
+export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut, percentLabel }: AppMenuProps) {
   const displayName =
     (user?.user_metadata?.full_name as string | undefined) ??
     user?.email ??
@@ -103,7 +101,7 @@ export function AppMenu({
   }
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>
         <Button
           variant="ghost"
@@ -112,12 +110,7 @@ export function AppMenu({
           aria-label="Abrir menu"
           type="button"
         >
-          <Avatar className="size-full">
-            {avatarUrl && <AvatarImage src={avatarUrl} />}
-            <AvatarFallback className="accent-soft text-sm font-bold accent-text ">
-              {initials(user) || "?"}
-            </AvatarFallback>
-          </Avatar>
+          <HugeiconsIcon icon={Menu01Icon} size={22} strokeWidth={1.8} />
         </Button>
       </SheetTrigger>
       <SheetContent
