@@ -15,18 +15,29 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
   const current = withProgress.find((m) => m.medal.id === selected);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="accent-soft rounded-3xl px-5 py-4 text-center">
-        <p className="accent-text text-2xl font-bold">
-          {unlockedCount} de {medals.length} medalhas
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Conclua livros para liberar cada medalha
-        </p>
+    <div className="mt-6 flex flex-col gap-5">
+      <div className="rounded-3xl bg-card px-5 py-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-base font-semibold">
+            <span className="tabular-nums">{unlockedCount}</span> de{" "}
+            <span className="tabular-nums">{medals.length}</span> medalhas
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Conclua livros para liberar
+          </p>
+        </div>
+        <div className="accent-soft mt-3 h-1.5 overflow-hidden rounded-full">
+          <div
+            className="accent-bar h-full rounded-full transition-all"
+            style={{
+              width: `${Math.max((unlockedCount / medals.length) * 100, unlockedCount > 0 ? 4 : 0)}%`,
+            }}
+          />
+        </div>
       </div>
 
       {current ? (
-        <div className="rounded-3xl bg-zinc-50 p-5 text-center dark:bg-zinc-900">
+        <div className="rounded-3xl bg-card p-5 text-center">
           <Image
             src={
               current.unlocked
@@ -57,7 +68,7 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
             type="button"
             onClick={() => setSelected(selected === medal.id ? null : medal.id)}
             aria-pressed={selected === medal.id}
-            className={`flex flex-col items-center gap-1 rounded-3xl bg-zinc-50 p-2 transition dark:bg-zinc-900 ${
+            className={`flex flex-col items-center gap-1 rounded-3xl bg-card p-2 transition ${
               selected === medal.id ? "accent-soft ring-1 accent-border" : ""
             }`}
           >
