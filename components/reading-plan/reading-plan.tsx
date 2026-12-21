@@ -452,7 +452,7 @@ export function ReadingPlan() {
             setView("medalhas");
             setNewMedal(null);
           }}
-          className="fixed inset-x-4 bottom-6 z-50 mx-auto flex max-w-sm items-center gap-3 rounded-3xl bg-card p-3 text-left shadow-lg ring-1 ring-black/5 transition dark:ring-white/10"
+          className="fixed inset-x-4 top-6 z-50 mx-auto flex max-w-sm items-center gap-3 rounded-3xl bg-card p-3 text-left shadow-lg ring-1 ring-black/5 transition dark:ring-white/10"
           role="status"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
