@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { Medals } from "@/components/reading-plan/medals";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
@@ -415,9 +416,9 @@ export function ReadingPlan() {
               progresso salvo na sua conta e sincronizado entre aparelhos.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Feito por ecthon. Se o app te ajuda na leitura, em breve você
-              poderá apoiar a manutenção e o desenvolvimento por aqui.
+              Feito por ecthon.
             </p>
+            <PixDonation />
             <p className="mt-4 text-xs text-muted-foreground">
               Versão 0.3.0 ·{" "}
               <a
