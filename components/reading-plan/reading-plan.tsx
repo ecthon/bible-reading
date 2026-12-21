@@ -452,7 +452,7 @@ export function ReadingPlan() {
             setView("medalhas");
             setNewMedal(null);
           }}
-          className="fixed inset-x-4 top-6 z-50 mx-auto flex max-w-sm items-center gap-3 rounded-3xl bg-card p-3 text-left shadow-lg ring-1 ring-black/5 transition dark:ring-white/10"
+          className="fixed inset-x-4 top-6 z-[100] mx-auto flex max-w-sm items-center gap-3 rounded-3xl bg-card p-3 text-left shadow-lg ring-1 ring-black/5 transition dark:ring-white/10"
           role="status"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -465,10 +465,10 @@ export function ReadingPlan() {
           />
           <span>
             <span className="block text-sm font-bold">
-              Parabéns! Nova medalha desbloqueada 🏅
+              Nova medalha desbloqueada!
             </span>
             <span className="block text-sm text-muted-foreground">
-              {newMedal.nome} — toque para ver suas medalhas
+              {newMedal.nome} · toque para ver
             </span>
           </span>
         </button>
