@@ -9,11 +9,9 @@ export async function GET(
   if (!/^[a-z0-9-]+$/.test(nome)) {
     return new Response("Não encontrado", { status: 404 });
   }
+  const dir = path.join(process.cwd(), "public", "medalhas");
   try {
-    const base64 = await readFile(
-      path.join(process.cwd(), "public", "medalhas", `${nome}.jpg`),
-      "utf8",
-    );
+    const base64 = await readFile(path.join(dir, `${nome}.jpg`), "utf8");
     return new Response(Buffer.from(base64, "base64"), {
       headers: {
         "Content-Type": "image/jpeg",
@@ -21,6 +19,16 @@ export async function GET(
       },
     });
   } catch {
-    return new Response("Não encontrado", { status: 404 });
+    try {
+      const png = await readFile(path.join(dir, `${nome}.png`));
+      return new Response(new Uint8Array(png), {
+        headers: {
+          "Content-Type": "image/png",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      });
+    } catch {
+      return new Response("Não encontrado", { status: 404 });
+    }
   }
 }
