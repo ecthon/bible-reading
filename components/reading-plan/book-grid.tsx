@@ -28,14 +28,14 @@ export function BookGrid({
             <Button
               key={book.abbreviation}
               type="button"
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className={`h-9 w-full ${
+              className={`h-11 w-full rounded-xl text-[13px] font-semibold ${
                 done
-                  ? "accent-border accent-soft font-semibold accent-text accent-soft-hover "
+                  ? "accent-soft accent-text accent-soft-hover"
                   : partial
-                    ? "accent-border accent-soft accent-text "
-                    : ""
+                    ? "accent-soft accent-text"
+                    : "bg-muted/70 hover:bg-muted"
               }`}
               aria-label={`Abrir ${book.name}`}
               title={book.name}

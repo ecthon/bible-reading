@@ -47,7 +47,7 @@ export function BooksDrawer({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="mx-auto flex max-h-[85dvh] w-full max-w-xl flex-col rounded-t-4xl border border-zinc-200 dark:border-zinc-800">
+      <DrawerContent className="mx-auto flex max-h-[85dvh] w-full max-w-xl flex-col rounded-t-4xl border-none">
         <DrawerHeader className="flex flex-row items-center justify-between gap-4 px-4 py-4 text-left sm:px-6">
           <div className="flex flex-col gap-0 text-left">
             <DrawerTitle className="text-xl font-bold">Livros</DrawerTitle>

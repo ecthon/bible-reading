@@ -146,7 +146,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
           </button>
         </nav>
 
-        <div className="mt-5 border-t border-zinc-100 dark:border-zinc-800" />
+        
         <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
           Mais
         </p>
