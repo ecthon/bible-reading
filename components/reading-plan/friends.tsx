@@ -234,7 +234,7 @@ export function Friends({
             <span className="min-w-0 truncate text-lg font-bold">{myProfile.username}</span>
             <Button
               type="button"
-              className="h-10 shrink-0 rounded-full px-4"
+              className="accent-solid h-10 shrink-0 rounded-full px-4"
               onClick={async () => {
                 await navigator.clipboard.writeText(myProfile.username);
                 setCopied(true);
@@ -254,14 +254,14 @@ export function Friends({
         <div className="mt-3 flex gap-2">
           <input
             className="h-11 min-w-0 flex-1 rounded-full bg-muted/70 px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            placeholder="codigodoamigo"
+            placeholder="Digite o código do amigo"
             value={tag}
             onChange={(event) => setTag(event.target.value)}
             onKeyDown={(event) => event.key === "Enter" && search()}
             autoCapitalize="none"
             autoCorrect="off"
           />
-          <Button type="button" className="h-11 shrink-0 rounded-full px-5" onClick={search}>
+          <Button type="button" className="accent-solid h-11 shrink-0 rounded-full px-5" onClick={search}>
             Buscar
           </Button>
         </div>
@@ -271,7 +271,7 @@ export function Friends({
             {personRow(found, `${found.username}`)}
             <Button
               type="button"
-              className="h-10 shrink-0 rounded-full px-4"
+              className="accent-solid h-10 shrink-0 rounded-full px-4"
               disabled={busy}
               onClick={sendRequest}
             >
@@ -294,7 +294,7 @@ export function Friends({
                 <div className="flex shrink-0 gap-2">
                   <Button
                     type="button"
-                    className="h-10 rounded-full px-4"
+                    className="accent-solid h-10 rounded-full px-4"
                     onClick={() => respond(entry, true)}
                   >
                     Aceitar
@@ -314,10 +314,10 @@ export function Friends({
         </div>
       )}
 
-      <div className="rounded-3xl bg-card p-4 sm:p-5">
-        <h2 className="font-bold">Seus amigos</h2>
+      <div>
+        <h2 className="px-1 font-bold">Seus amigos</h2>
         {friends.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 px-1 text-sm text-muted-foreground">
             Nenhum amigo ainda. Compartilhe seu código e acompanhem a leitura juntos.
           </p>
         ) : (
@@ -329,7 +329,7 @@ export function Friends({
                   key={entry.profile.id}
                   type="button"
                   onClick={() => setSelected(entry)}
-                  className="rounded-2xl bg-muted/60 p-3 text-left transition hover:bg-muted"
+                  className="rounded-2xl bg-card px-4 py-3 text-left transition hover:bg-muted/60"
                 >
                   <div className="flex items-center justify-between gap-3">
                     {personRow(
@@ -340,7 +340,7 @@ export function Friends({
                       {percentLabel(s.percent)}%
                     </span>
                   </div>
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-background">
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
                     <div
                       className="accent-bar h-full rounded-full"
                       style={{ width: `${Math.min(100, s.percent)}%` }}
@@ -354,7 +354,7 @@ export function Friends({
       </div>
 
       <Drawer open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DrawerContent className="border-none rounded-t-2xl">
+        <DrawerContent className="border-none rounded-t-3xl">
           {selected && selectedStats && (
             <div className="mx-auto w-full max-w-md px-5 pb-8 pt-2 text-center">
               <Avatar className="mx-auto size-20">
@@ -373,18 +373,18 @@ export function Friends({
               <DrawerDescription className="mt-1 text-sm text-muted-foreground">
                 @{selected.profile.username}
               </DrawerDescription>
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-2xl accent-soft px-2 py-3">
+              <div className="mt-5 grid grid-cols-3 gap-2 rounded-3xl bg-muted/40 px-2 py-4 text-center">
+                <div className="px-2 py-1">
                   <p className="font-bold tabular-nums accent-text">
                     {percentLabel(selectedStats.percent)}%
                   </p>
                   <p className="text-[11px] text-muted-foreground">da Bíblia</p>
                 </div>
-                <div className="rounded-2xl accent-soft px-2 py-3">
+                <div className="px-2 py-1">
                   <p className="font-bold tabular-nums accent-text">{selectedStats.read}</p>
                   <p className="text-[11px] text-muted-foreground">capítulos</p>
                 </div>
-                <div className="rounded-2xl accent-soft px-2 py-3">
+                <div className="px-2 py-1">
                   <p className="font-bold tabular-nums accent-text">{selectedStats.books}</p>
                   <p className="text-[11px] text-muted-foreground">livros lidos</p>
                 </div>
@@ -404,9 +404,19 @@ export function Friends({
                   ))}
                 </div>
               ) : (
-                <p className="mt-5 text-sm text-muted-foreground">
-                  Ainda sem medalhas — a primeira está a caminho.
-                </p>
+                <div className="mt-5">
+                  <div className="flex justify-center gap-3">
+                    {[0, 1, 2].map((i) => (
+                      <div
+                        key={i}
+                        className="size-14 rounded-full border-2 border-dashed border-muted-foreground/30"
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Ainda sem medalhas — a primeira está a caminho.
+                  </p>
+                </div>
               )}
               <Button
                 type="button"

@@ -203,7 +203,7 @@ export function ReadingPlan() {
       subtitle: "Seu progresso de leitura",
     },
     medalhas: { title: "Medalhas", subtitle: "Suas conquistas de leitura" },
-    amigos: { title: "Amigos", subtitle: "Acompanhe a leitura de quem você ama" },
+    amigos: { title: "Amigos", subtitle: "Leitura de quem você ama" },
     perfil: { title: "Perfil", subtitle: "Seus dados e sua conta" },
     configuracoes: {
       title: "Configurações",
@@ -382,20 +382,20 @@ export function ReadingPlan() {
             )}
             {user && (
               <>
-                <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                <div className="mt-5 grid grid-cols-3 gap-2 rounded-3xl bg-muted/40 px-2 py-4 text-center">
+                  <div className="px-2 py-1">
                     <p className="font-bold tabular-nums accent-text">{percentLabel}%</p>
                     <p className="text-[11px] text-muted-foreground">
                       da Bíblia
                     </p>
                   </div>
-                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                  <div className="px-2 py-1">
                     <p className="font-bold tabular-nums accent-text">{totalRead}</p>
                     <p className="text-[11px] text-muted-foreground">
                       capítulos
                     </p>
                   </div>
-                  <div className="rounded-2xl accent-soft px-2 py-3 ">
+                  <div className="px-2 py-1">
                     <p className="font-bold tabular-nums accent-text">{completedBooks}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {completedBooks === 1 ? "livro lido" : "livros lidos"}

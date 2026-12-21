@@ -145,6 +145,13 @@ body {
 .accent-border {
   border-color: var(--a200);
 }
+.accent-solid {
+  background-color: var(--a600);
+  color: #fff;
+}
+.accent-solid:hover {
+  background-color: var(--a700);
+}
 @media (prefers-color-scheme: dark) {
   .accent-soft {
     background-color: var(--a950);
