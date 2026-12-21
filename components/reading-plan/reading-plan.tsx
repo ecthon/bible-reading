@@ -7,6 +7,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { Medals } from "@/components/reading-plan/medals";
+import { Friends } from "@/components/reading-plan/friends";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
@@ -202,6 +203,7 @@ export function ReadingPlan() {
       subtitle: "Seu progresso de leitura",
     },
     medalhas: { title: "Medalhas", subtitle: "Suas conquistas de leitura" },
+    amigos: { title: "Amigos", subtitle: "Acompanhe a leitura de quem você ama" },
     perfil: { title: "Perfil", subtitle: "Seus dados e sua conta" },
     configuracoes: {
       title: "Configurações",
@@ -331,6 +333,18 @@ export function ReadingPlan() {
             <Medals readChapters={readChapters} />
           </section>
         )}
+
+        {view === "amigos" &&
+          (user && supabase ? (
+            <Friends supabase={supabase} user={user} myProfile={profile} />
+          ) : (
+            <p className="mt-6 rounded-3xl bg-card p-4 text-sm">
+              <a href="/login" className="font-medium underline underline-offset-4">
+                Entre na sua conta
+              </a>{" "}
+              para adicionar amigos e acompanhar a leitura deles.
+            </p>
+          ))}
 
         {view === "perfil" && (
           <>
