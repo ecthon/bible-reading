@@ -114,7 +114,7 @@ export function AuthForm() {
         {mode === "criar" && (
           <input
             className={inputClass}
-            placeholder="Tag de amigo (ex.: @ecthon) — opcional"
+            placeholder="Código de amigo (ex.: ecthon) — opcional"
             value={username}
             onChange={(event) => setUsername(event.target.value)}
             autoComplete="username"

@@ -69,6 +69,7 @@ export function Friends({
   const [friends, setFriends] = useState<FriendEntry[]>([]);
   const [selected, setSelected] = useState<FriendEntry | null>(null);
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const load = useCallback(async () => {
     const { data: rows } = await supabase
@@ -135,11 +136,11 @@ export function Friends({
     setFound(null);
     const username = normalizeUsername(tag.replace(/^@/, ""));
     if (username.length < 2) {
-      setMessage("Digite a tag completa, ex.: @ecthon");
+      setMessage("Digite o código completo, ex.: ecthon");
       return;
     }
     if (myProfile && username === myProfile.username) {
-      setMessage("Essa é a sua própria tag 🙂");
+      setMessage("Esse é o seu próprio código 🙂");
       return;
     }
     const { data } = await supabase
@@ -148,7 +149,7 @@ export function Friends({
       .eq("username", username)
       .maybeSingle();
     if (!data) {
-      setMessage("Não encontramos essa tag. Confere com seu amigo.");
+      setMessage("Não encontramos esse código. Confere com seu amigo.");
       return;
     }
     setFound(data as Profile);
@@ -167,7 +168,7 @@ export function Friends({
       setMessage("Vocês já têm um pedido ou amizade entre si.");
       return;
     }
-    setMessage(`Pedido enviado para @${found.username}.`);
+    setMessage(`Pedido enviado para ${found.username}.`);
     setFound(null);
     setTag("");
     load();
@@ -211,7 +212,7 @@ export function Friends({
         </Avatar>
         <div className="min-w-0">
           <p className="truncate font-semibold">
-            {profile.display_name ?? `@${profile.username}`}
+            {profile.display_name ?? profile.username}
           </p>
           <p className="truncate text-sm text-muted-foreground">{subtitle}</p>
         </div>
@@ -223,15 +224,37 @@ export function Friends({
 
   return (
     <section aria-label="Amigos" className="mt-6 flex flex-col gap-4">
+      {myProfile && (
+        <div className="rounded-3xl bg-card p-4 sm:p-5">
+          <h2 className="font-bold">Seu código de amigo</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Passe esse código pra alguém te adicionar.
+          </p>
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
+            <span className="min-w-0 truncate text-lg font-bold">{myProfile.username}</span>
+            <Button
+              type="button"
+              className="h-10 shrink-0 rounded-full px-4"
+              onClick={async () => {
+                await navigator.clipboard.writeText(myProfile.username);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }}
+            >
+              {copied ? "Copiado ✓" : "Copiar"}
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="rounded-3xl bg-card p-4 sm:p-5">
         <h2 className="font-bold">Adicionar amigo</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Peça a tag do seu amigo{myProfile ? ` — a sua é @${myProfile.username}` : ""}.
+          Peça o código do seu amigo e digite aqui.
         </p>
         <div className="mt-3 flex gap-2">
           <input
             className="h-11 min-w-0 flex-1 rounded-full bg-muted/70 px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            placeholder="@tagdoamigo"
+            placeholder="codigodoamigo"
             value={tag}
             onChange={(event) => setTag(event.target.value)}
             onKeyDown={(event) => event.key === "Enter" && search()}
@@ -245,7 +268,7 @@ export function Friends({
         {message && <p className="mt-3 text-sm text-muted-foreground">{message}</p>}
         {found && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
-            {personRow(found, `@${found.username}`)}
+            {personRow(found, `${found.username}`)}
             <Button
               type="button"
               className="h-10 shrink-0 rounded-full px-4"
@@ -267,7 +290,7 @@ export function Friends({
                 key={entry.profile.id}
                 className="flex items-center justify-between gap-3"
               >
-                {personRow(entry.profile, `@${entry.profile.username} quer acompanhar sua leitura`)}
+                {personRow(entry.profile, `${entry.profile.username} quer acompanhar sua leitura`)}
                 <div className="flex shrink-0 gap-2">
                   <Button
                     type="button"
@@ -295,7 +318,7 @@ export function Friends({
         <h2 className="font-bold">Seus amigos</h2>
         {friends.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
-            Nenhum amigo ainda. Compartilhe sua tag e acompanhem a leitura juntos.
+            Nenhum amigo ainda. Compartilhe seu código e acompanhem a leitura juntos.
           </p>
         ) : (
           <div className="mt-3 flex flex-col gap-2">
@@ -311,7 +334,7 @@ export function Friends({
                   <div className="flex items-center justify-between gap-3">
                     {personRow(
                       entry.profile,
-                      `@${entry.profile.username} · ${s.unlocked.length} de 24 medalhas`,
+                      `${entry.profile.username} · ${s.unlocked.length} de 24 medalhas`,
                     )}
                     <span className="shrink-0 font-bold tabular-nums accent-text">
                       {percentLabel(s.percent)}%
@@ -345,7 +368,7 @@ export function Friends({
                 </AvatarFallback>
               </Avatar>
               <DrawerTitle className="mt-4 text-xl font-bold">
-                {selected.profile.display_name ?? `@${selected.profile.username}`}
+                {selected.profile.display_name ?? `${selected.profile.username}`}
               </DrawerTitle>
               <DrawerDescription className="mt-1 text-sm text-muted-foreground">
                 @{selected.profile.username}
