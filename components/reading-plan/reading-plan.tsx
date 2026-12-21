@@ -24,6 +24,7 @@ import {
 } from "@/lib/reading-plan";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { fetchProgress, setChapterRead } from "@/lib/supabase/progress";
+import { ensureProfile, type Profile } from "@/lib/supabase/profile";
 
 export function ReadingPlan() {
   const [open, setOpen] = useState(false);
@@ -36,6 +37,8 @@ export function ReadingPlan() {
   const [view, setView] = useState<AppView>("check");
   const [menuOpen, setMenuOpen] = useState(false);
   const [newMedal, setNewMedal] = useState<Medal | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [tagCopied, setTagCopied] = useState(false);
   const [accent, setAccent] = useState("indigo");
 
   useEffect(() => {
@@ -207,6 +210,14 @@ export function ReadingPlan() {
     sobre: { title: "Sobre", subtitle: "O app e quem fez" },
   };
 
+  useEffect(() => {
+    if (!supabase || !user) {
+      setProfile(null);
+      return;
+    }
+    ensureProfile(supabase, user).then(setProfile).catch(() => setProfile(null));
+  }, [supabase, user]);
+
   async function handleSignOut() {
     await supabase?.auth.signOut();
     setUser(null);
@@ -341,6 +352,19 @@ export function ReadingPlan() {
             <h2 className="mt-4 text-xl font-bold">{displayName}</h2>
             {user?.email && (
               <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
+            )}
+            {profile && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await navigator.clipboard.writeText(`@${profile.username}`);
+                  setTagCopied(true);
+                  setTimeout(() => setTagCopied(false), 2000);
+                }}
+                className="accent-soft accent-text mt-3 rounded-full px-4 py-1.5 text-sm font-semibold"
+              >
+                {tagCopied ? "Tag copiada ✓" : `@${profile.username} · copiar`}
+              </button>
             )}
             {user && (
               <>

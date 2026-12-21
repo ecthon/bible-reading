@@ -13,6 +13,7 @@ export function AuthForm() {
   const [mode, setMode] = useState<"entrar" | "criar">("entrar");
   const [name, setName] = useState("");
   const [surname, setSurname] = useState("");
+  const [username, setUsername] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,7 +33,7 @@ export function AuthForm() {
           email,
           password,
           options: {
-            data: { full_name: `${name.trim()} ${surname.trim()}`.trim(), first_name: name.trim(), last_name: surname.trim() },
+            data: { username: username.trim().toLowerCase().replace(/^@/, "") || undefined, full_name: `${name.trim()} ${surname.trim()}`.trim(), first_name: name.trim(), last_name: surname.trim() },
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         });
@@ -109,6 +110,17 @@ export function AuthForm() {
               required
             />
           </div>
+        )}
+        {mode === "criar" && (
+          <input
+            className={inputClass}
+            placeholder="Tag de amigo (ex.: @ecthon) — opcional"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            autoComplete="username"
+            pattern="@?[a-zA-Z0-9_.]{2,32}"
+            title="2 a 32 caracteres: letras, números, ponto ou underline"
+          />
         )}
         <input
           className={inputClass}
