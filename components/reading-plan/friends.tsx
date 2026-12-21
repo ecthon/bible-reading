@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/drawer";
 import { allBooks, type ReadingState } from "@/lib/reading-plan";
 import { medals, medalProgress } from "@/lib/medalhas";
-import { normalizeUsername, type Profile } from "@/lib/supabase/profile";
+import { normalizeFriendCode, type Profile } from "@/lib/supabase/profile";
 
 type Friendship = {
   requester_id: string;
@@ -83,7 +83,7 @@ export function Friends({
     const { data: profiles } = otherIds.length
       ? await supabase
           .from("profiles")
-          .select("id, username, display_name, avatar_url")
+          .select("id, username, friend_code, display_name, avatar_url")
           .in("id", otherIds)
       : { data: [] };
     const byId = new Map(
@@ -134,19 +134,19 @@ export function Friends({
   async function search() {
     setMessage(null);
     setFound(null);
-    const username = normalizeUsername(tag.replace(/^@/, ""));
-    if (username.length < 2) {
-      setMessage("Digite o código completo, ex.: ecthon");
+    const code = normalizeFriendCode(tag);
+    if (!/^[A-Z0-9]{5}$/.test(code)) {
+      setMessage("Digite o código completo, ex.: #E7C21");
       return;
     }
-    if (myProfile && username === myProfile.username) {
+    if (myProfile?.friend_code && code === myProfile.friend_code) {
       setMessage("Esse é o seu próprio código 🙂");
       return;
     }
     const { data } = await supabase
       .from("profiles")
-      .select("id, username, display_name, avatar_url")
-      .eq("username", username)
+      .select("id, username, friend_code, display_name, avatar_url")
+      .eq("friend_code", code)
       .maybeSingle();
     if (!data) {
       setMessage("Não encontramos esse código. Confere com seu amigo.");
@@ -168,7 +168,7 @@ export function Friends({
       setMessage("Vocês já têm um pedido ou amizade entre si.");
       return;
     }
-    setMessage(`Pedido enviado para ${found.username}.`);
+    setMessage(`Pedido enviado para ${found.display_name ?? "seu amigo"}.`);
     setFound(null);
     setTag("");
     load();
@@ -231,12 +231,12 @@ export function Friends({
             Passe esse código pra alguém te adicionar.
           </p>
           <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
-            <span className="min-w-0 truncate text-lg font-bold">{myProfile.username}</span>
+            <span className="min-w-0 truncate text-lg font-bold">{myProfile.friend_code ? `#${myProfile.friend_code}` : "gerando…"}</span>
             <Button
               type="button"
               className="accent-solid h-10 shrink-0 rounded-full px-4"
               onClick={async () => {
-                await navigator.clipboard.writeText(myProfile.username);
+                await navigator.clipboard.writeText(`#${myProfile.friend_code ?? ""}`);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
               }}
@@ -254,7 +254,7 @@ export function Friends({
         <div className="mt-3 flex gap-2">
           <input
             className="h-11 min-w-0 flex-1 rounded-full bg-muted/70 px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            placeholder="Digite o código do amigo"
+            placeholder="Ex.: #E7C21"
             value={tag}
             onChange={(event) => setTag(event.target.value)}
             onKeyDown={(event) => event.key === "Enter" && search()}
@@ -268,7 +268,7 @@ export function Friends({
         {message && <p className="mt-3 text-sm text-muted-foreground">{message}</p>}
         {found && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
-            {personRow(found, `${found.username}`)}
+            {personRow(found, found.friend_code ? `#${found.friend_code}` : found.username)}
             <Button
               type="button"
               className="accent-solid h-10 shrink-0 rounded-full px-4"
@@ -290,7 +290,7 @@ export function Friends({
                 key={entry.profile.id}
                 className="flex items-center justify-between gap-3"
               >
-                {personRow(entry.profile, `${entry.profile.username} quer acompanhar sua leitura`)}
+                {personRow(entry.profile, `${entry.profile.friend_code ? `#${entry.profile.friend_code}` : entry.profile.username} quer acompanhar sua leitura`)}
                 <div className="flex shrink-0 gap-2">
                   <Button
                     type="button"
@@ -334,7 +334,7 @@ export function Friends({
                   <div className="flex items-center justify-between gap-3">
                     {personRow(
                       entry.profile,
-                      `${entry.profile.username} · ${s.unlocked.length} de 24 medalhas`,
+                      `${entry.profile.friend_code ? `#${entry.profile.friend_code}` : entry.profile.username} · ${s.unlocked.length} de 24 medalhas`,
                     )}
                     <span className="shrink-0 font-bold tabular-nums accent-text">
                       {percentLabel(s.percent)}%
@@ -368,10 +368,10 @@ export function Friends({
                 </AvatarFallback>
               </Avatar>
               <DrawerTitle className="mt-4 text-xl font-bold">
-                {selected.profile.display_name ?? `${selected.profile.username}`}
+                {selected.profile.display_name ?? `${selected.profile.friend_code ? `#${selected.profile.friend_code}` : selected.profile.username}`}
               </DrawerTitle>
               <DrawerDescription className="mt-1 text-sm text-muted-foreground">
-                @{selected.profile.username}
+                {selected.profile.friend_code ? `#${selected.profile.friend_code}` : selected.profile.username}
               </DrawerDescription>
               <div className="mt-5 grid grid-cols-3 gap-2 rounded-3xl bg-muted/40 px-2 py-4 text-center">
                 <div className="px-2 py-1">

@@ -371,13 +371,13 @@ export function ReadingPlan() {
               <button
                 type="button"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(profile.username);
+                  await navigator.clipboard.writeText(`#${profile.friend_code ?? ""}`);
                   setTagCopied(true);
                   setTimeout(() => setTagCopied(false), 2000);
                 }}
                 className="accent-soft accent-text mt-3 rounded-full px-4 py-1.5 text-sm font-semibold"
               >
-                {tagCopied ? "Código copiado ✓" : `${profile.username} · copiar`}
+                {tagCopied ? "Código copiado ✓" : `${profile.friend_code ? `#${profile.friend_code}` : profile.username} · copiar`}
               </button>
             )}
             {user && (

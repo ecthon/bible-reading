@@ -3,6 +3,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 export type Profile = {
   id: string;
   username: string;
+  friend_code: string | null;
   display_name: string | null;
   avatar_url: string | null;
 };
@@ -28,17 +29,47 @@ function baseUsername(user: User) {
   return clean.length >= 2 ? clean : "leitor";
 }
 
-/** Garante o perfil com tag estilo Discord (@usuario), gerando se preciso. */
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+/** Código de amigo estilo ID, ex.: E7C21 (exibido como #E7C21). */
+export function generateFriendCode() {
+  return Array.from({ length: 5 }, () =>
+    CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)],
+  ).join("");
+}
+
+export function normalizeFriendCode(raw: string) {
+  return raw.replace(/^#/, "").trim().toUpperCase();
+}
+
+/** Garante o perfil e o código de amigo, gerando se preciso. */
 export async function ensureProfile(
   supabase: SupabaseClient,
   user: User,
 ): Promise<Profile | null> {
   const { data: existing } = await supabase
     .from("profiles")
-    .select("id, username, display_name, avatar_url")
+    .select("id, username, friend_code, display_name, avatar_url")
     .eq("id", user.id)
     .maybeSingle();
-  if (existing) return existing as Profile;
+  if (existing) {
+    const profile = existing as Profile;
+    if (profile.friend_code) return profile;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const friend_code = generateFriendCode();
+      const { data, error } = await supabase
+        .from("profiles")
+        .update({ friend_code })
+        .eq("id", user.id)
+        .select("id, username, friend_code, display_name, avatar_url")
+        .single();
+      if (!error && data) return data as Profile;
+      if (error && !error.message.toLowerCase().includes("duplicate")) {
+        return profile;
+      }
+    }
+    return profile;
+  }
 
   const meta = user.user_metadata ?? {};
   const displayName =
@@ -58,8 +89,9 @@ export async function ensureProfile(
         username,
         display_name: displayName,
         avatar_url: avatarUrl,
+        friend_code: generateFriendCode(),
       })
-      .select("id, username, display_name, avatar_url")
+      .select("id, username, friend_code, display_name, avatar_url")
       .single();
     if (!error && data) return data as Profile;
     if (error && !error.message.toLowerCase().includes("duplicate")) {
