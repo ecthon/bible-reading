@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { Medals } from "@/components/reading-plan/medals";
 import { BookGrid } from "@/components/reading-plan/book-grid";
@@ -34,6 +35,7 @@ export function ReadingPlan() {
   const [syncError, setSyncError] = useState<string | null>(null);
   const [view, setView] = useState<AppView>("check");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [newMedal, setNewMedal] = useState<Medal | null>(null);
   const [accent, setAccent] = useState("indigo");
 
   useEffect(() => {
@@ -100,14 +102,26 @@ export function ReadingPlan() {
   async function toggleChapter(book: Book, chapter: number) {
     const wasRead = readChapters[book.abbreviation]?.[chapter] ?? false;
 
-    // Atualiza a tela na hora; se salvar falhar, volta atrás.
-    setReadChapters((current) => ({
-      ...current,
+    const nextState = {
+      ...readChapters,
       [book.abbreviation]: {
-        ...current[book.abbreviation],
+        ...readChapters[book.abbreviation],
         [chapter]: !wasRead,
       },
-    }));
+    };
+    if (!wasRead) {
+      const unlockedNow = medals.find(
+        (medal) =>
+          !medalProgress(medal, readChapters).unlocked &&
+          medalProgress(medal, nextState).unlocked,
+      );
+      if (unlockedNow) {
+        setNewMedal(unlockedNow);
+        setTimeout(() => setNewMedal(null), 6000);
+      }
+    }
+    // Atualiza a tela na hora; se salvar falhar, volta atrás.
+    setReadChapters(nextState);
 
     if (!wasRead) {
       setReadDates((current) => [...current, new Date().toISOString()]);
@@ -431,6 +445,34 @@ export function ReadingPlan() {
           </section>
         )}
       </div>
+      {newMedal && (
+        <button
+          type="button"
+          onClick={() => {
+            setView("medalhas");
+            setNewMedal(null);
+          }}
+          className="fixed inset-x-4 bottom-6 z-50 mx-auto flex max-w-sm items-center gap-3 rounded-3xl bg-card p-3 text-left shadow-lg ring-1 ring-black/5 transition dark:ring-white/10"
+          role="status"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={newMedal.imagem}
+            alt={newMedal.nome}
+            width={52}
+            height={52}
+            className="size-[52px] shrink-0 rounded-2xl object-cover"
+          />
+          <span>
+            <span className="block text-sm font-bold">
+              Parabéns! Nova medalha desbloqueada 🏅
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              {newMedal.nome} — toque para ver suas medalhas
+            </span>
+          </span>
+        </button>
+      )}
       <BooksDrawer
         selectedBook={selectedBook}
         open={open}
