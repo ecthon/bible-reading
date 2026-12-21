@@ -4,6 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { medals, medalProgress } from "@/lib/medalhas";
 import type { ReadingState } from "@/lib/reading-plan";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 
 export function Medals({ readChapters }: { readChapters: ReadingState }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -36,37 +43,13 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
         </div>
       </div>
 
-      {current ? (
-        <div className="rounded-3xl bg-card p-5 text-center">
-          <Image
-            src={
-              current.unlocked
-                ? current.medal.imagem
-                : "/api/medalha/bloqueada"
-            }
-            alt={current.medal.nome}
-            width={160}
-            height={160}
-            className="mx-auto rounded-3xl"
-          />
-          <h3 className="mt-3 text-lg font-bold">{current.medal.nome}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {current.medal.descricao}
-          </p>
-          <p className="accent-text mt-2 text-sm font-medium">
-            {current.unlocked
-              ? "Medalha conquistada 🎉"
-              : `${current.medal.desbloqueio} (${current.read} de ${current.total} capítulos)`}
-          </p>
-        </div>
-      ) : null}
 
       <div className="grid grid-cols-3 gap-3">
         {withProgress.map(({ medal, read, total, unlocked }) => (
           <button
             key={medal.id}
             type="button"
-            onClick={() => setSelected(selected === medal.id ? null : medal.id)}
+            onClick={() => setSelected(medal.id)}
             aria-pressed={selected === medal.id}
             className={`flex flex-col items-center gap-1 rounded-3xl bg-card p-2 transition ${
               selected === medal.id ? "accent-soft ring-1 accent-border" : ""
@@ -86,6 +69,44 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
           </button>
         ))}
       </div>
+
+      <Drawer
+        open={current !== undefined}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+      >
+        <DrawerContent>
+          {current ? (
+            <div className="mx-auto w-full max-w-sm px-5 pb-8 text-center">
+              <DrawerHeader className="sr-only">
+                <DrawerTitle>{current.medal.nome}</DrawerTitle>
+                <DrawerDescription>{current.medal.descricao}</DrawerDescription>
+              </DrawerHeader>
+              <Image
+                src={
+                  current.unlocked
+                    ? current.medal.imagem
+                    : "/api/medalha/bloqueada"
+                }
+                alt={current.medal.nome}
+                width={180}
+                height={180}
+                className="mx-auto rounded-3xl"
+              />
+              <h3 className="mt-4 text-xl font-bold">{current.medal.nome}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {current.medal.descricao}
+              </p>
+              <p className="accent-text mt-3 text-sm font-medium">
+                {current.unlocked
+                  ? "Medalha conquistada 🎉"
+                  : `${current.medal.desbloqueio} (${current.read} de ${current.total} capítulos)`}
+              </p>
+            </div>
+          ) : null}
+        </DrawerContent>
+      </Drawer>
     </div>
   );
 }
