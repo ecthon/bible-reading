@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/sheet";
 
 export type AppView =
-  "check" | "estatisticas" | "medalhas" | "perfil" | "configuracoes" | "sobre";
+  "check" | "estatisticas" | "medalhas" | "amigos" | "perfil" | "configuracoes" | "sobre";
 
 type AppMenuProps = {
   open: boolean;
@@ -54,6 +54,7 @@ const tabs: { view: AppView; label: string; icon: typeof BookOpen01Icon }[] = [
   { view: "check", label: "Check de leitura", icon: BookOpen01Icon },
   { view: "estatisticas", label: "Estatísticas", icon: Analytics01Icon },
   { view: "medalhas", label: "Medalhas", icon: Medal01Icon },
+  { view: "amigos", label: "Amigos", icon: UserGroupIcon },
 ];
 
 const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
@@ -128,22 +129,6 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
         </p>
         <nav aria-label="Abas" className="mt-2 flex flex-col gap-1">
           {tabs.map(item)}
-          <button
-            type="button"
-            disabled
-            className="flex w-full cursor-not-allowed items-center gap-3 rounded-full px-4 py-3 text-left text-[15px] font-medium text-zinc-400"
-          >
-            <HugeiconsIcon
-              icon={UserGroupIcon}
-              size={20}
-              strokeWidth={1.8}
-              className="shrink-0"
-            />
-            Amigos
-            <span className="ml-auto rounded-full accent-soft px-2 py-0.5 text-[10px] font-bold accent-text ">
-              EM BREVE
-            </span>
-          </button>
         </nav>
 
         
