@@ -76,7 +76,7 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
           if (!open) setSelected(null);
         }}
       >
-        <DrawerContent>
+        <DrawerContent className="border-none rounded-t-2xl">
           {current ? (
             <div className="mx-auto w-full max-w-sm px-5 pb-8 text-center">
               <DrawerHeader className="sr-only">
