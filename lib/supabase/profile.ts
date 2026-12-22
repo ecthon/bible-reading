@@ -4,6 +4,7 @@ export type Profile = {
   id: string;
   username: string;
   friend_code: string | null;
+  current_cycle: number;
   display_name: string | null;
   avatar_url: string | null;
 };
@@ -49,7 +50,7 @@ export async function ensureProfile(
 ): Promise<Profile | null> {
   const { data: existing } = await supabase
     .from("profiles")
-    .select("id, username, friend_code, display_name, avatar_url")
+    .select("id, username, friend_code, current_cycle, display_name, avatar_url")
     .eq("id", user.id)
     .maybeSingle();
   if (existing) {
@@ -61,7 +62,7 @@ export async function ensureProfile(
         .from("profiles")
         .update({ friend_code })
         .eq("id", user.id)
-        .select("id, username, friend_code, display_name, avatar_url")
+        .select("id, username, friend_code, current_cycle, display_name, avatar_url")
         .single();
       if (!error && data) return data as Profile;
       if (error && !error.message.toLowerCase().includes("duplicate")) {
@@ -91,7 +92,7 @@ export async function ensureProfile(
         avatar_url: avatarUrl,
         friend_code: generateFriendCode(),
       })
-      .select("id, username, friend_code, display_name, avatar_url")
+      .select("id, username, friend_code, current_cycle, display_name, avatar_url")
       .single();
     if (!error && data) return data as Profile;
     if (error && !error.message.toLowerCase().includes("duplicate")) {

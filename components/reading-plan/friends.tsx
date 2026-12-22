@@ -82,7 +82,7 @@ export function Friends({
     const { data: profiles } = otherIds.length
       ? await supabase
           .from("profiles")
-          .select("id, username, friend_code, display_name, avatar_url")
+          .select("id, username, friend_code, current_cycle, display_name, avatar_url")
           .in("id", otherIds)
       : { data: [] };
     const byId = new Map(
@@ -144,7 +144,7 @@ export function Friends({
     }
     const { data } = await supabase
       .from("profiles")
-      .select("id, username, friend_code, display_name, avatar_url")
+      .select("id, username, friend_code, current_cycle, display_name, avatar_url")
       .eq("friend_code", code)
       .maybeSingle();
     if (!data) {
@@ -311,7 +311,7 @@ export function Friends({
                   <div className="flex items-center justify-between gap-3">
                     {personRow(
                       entry.profile,
-                      `${entry.profile.friend_code ? `#${entry.profile.friend_code}` : entry.profile.username} · ${s.unlocked.length} de 24 medalhas`,
+                      `${entry.profile.friend_code ? `#${entry.profile.friend_code}` : entry.profile.username}${entry.profile.current_cycle > 1 ? ` · ${entry.profile.current_cycle}º ciclo` : ""} · ${s.unlocked.length} de 24 medalhas`,
                     )}
                     <span className="shrink-0 font-bold tabular-nums accent-text">
                       {percentLabel(s.percent)}%
