@@ -78,8 +78,10 @@ export function ReadingPlan() {
   const loadProgress = useCallback(
     async (cycle = 1) => {
       if (!supabase) return;
-      const { data } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
-      const currentUser = data.user;
+      const { data } = await supabase.auth
+        .getSession()
+        .catch(() => ({ data: { session: null } }));
+      const currentUser = data.session?.user ?? null;
       try {
         if (currentUser) await flushQueue(supabase).catch(() => 0);
         const progress = await fetchProgress(supabase, cycle);
@@ -119,8 +121,8 @@ export function ReadingPlan() {
   useEffect(() => {
     if (!supabase) return;
 
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user);
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
       // O progresso carrega depois do perfil, ja no ciclo atual.
     });
 
@@ -260,10 +262,34 @@ export function ReadingPlan() {
     }
     ensureProfile(supabase, user)
       .then((loaded) => {
-        setProfile(loaded);
-        void loadProgress(loaded?.current_cycle ?? 1);
+        if (loaded) {
+          setProfile(loaded);
+          try {
+            window.localStorage.setItem(
+              "biblo-profile-cache",
+              JSON.stringify(loaded),
+            );
+          } catch {}
+          void loadProgress(loaded.current_cycle ?? 1);
+          return;
+        }
+        throw new Error("perfil indisponivel");
       })
-      .catch(() => setProfile(null));
+      .catch(() => {
+        // Offline: usa o perfil guardado no aparelho (ciclo certo).
+        try {
+          const cached = JSON.parse(
+            window.localStorage.getItem("biblo-profile-cache") ?? "null",
+          ) as Profile | null;
+          if (cached && cached.id === user.id) {
+            setProfile(cached);
+            void loadProgress(cached.current_cycle ?? 1);
+            return;
+          }
+        } catch {}
+        setProfile(null);
+        void loadProgress(1);
+      });
   }, [supabase, user, loadProgress]);
 
   async function startNewCycle() {
