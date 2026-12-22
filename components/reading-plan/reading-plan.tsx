@@ -24,7 +24,12 @@ import {
   type ReadingState,
 } from "@/lib/reading-plan";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
-import { fetchProgress, setChapterRead } from "@/lib/supabase/progress";
+import {
+  fetchCycles,
+  fetchProgress,
+  setChapterRead,
+  type CycleSummary,
+} from "@/lib/supabase/progress";
 import { ensureProfile, type Profile } from "@/lib/supabase/profile";
 
 export function ReadingPlan() {
@@ -40,6 +45,7 @@ export function ReadingPlan() {
   const [newMedal, setNewMedal] = useState<Medal | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [tagCopied, setTagCopied] = useState(false);
+  const [cycles, setCycles] = useState<CycleSummary[]>([]);
   const [accent, setAccent] = useState("indigo");
 
   useEffect(() => {
@@ -62,12 +68,13 @@ export function ReadingPlan() {
     [configured],
   );
 
-  const loadProgress = useCallback(async () => {
+  const loadProgress = useCallback(async (cycle = 1) => {
     if (!supabase) return;
     try {
-      const progress = await fetchProgress(supabase);
+      const progress = await fetchProgress(supabase, cycle);
       setReadChapters(progress.state);
       setReadDates(progress.readDates);
+      setCycles(await fetchCycles(supabase).catch(() => []));
       setSyncError(null);
     } catch {
       setSyncError("Não consegui carregar seu progresso salvo.");
@@ -79,16 +86,14 @@ export function ReadingPlan() {
 
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);
-      if (data.user) void loadProgress();
+      // O progresso carrega depois do perfil, ja no ciclo atual.
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) {
-        void loadProgress();
-      } else {
+      if (!session?.user) {
         setReadChapters({});
         setReadDates([]);
       }
@@ -150,6 +155,7 @@ export function ReadingPlan() {
         book.abbreviation,
         chapter,
         !wasRead,
+        profile?.current_cycle ?? 1,
       );
       setSyncError(null);
     } catch {
@@ -217,8 +223,32 @@ export function ReadingPlan() {
       setProfile(null);
       return;
     }
-    ensureProfile(supabase, user).then(setProfile).catch(() => setProfile(null));
-  }, [supabase, user]);
+    ensureProfile(supabase, user)
+      .then((loaded) => {
+        setProfile(loaded);
+        void loadProgress(loaded?.current_cycle ?? 1);
+      })
+      .catch(() => setProfile(null));
+  }, [supabase, user, loadProgress]);
+
+  async function startNewCycle() {
+    if (!supabase || !user || !profile) return;
+    const next = profile.current_cycle + 1;
+    const { data, error } = await supabase
+      .from("profiles")
+      .update({ current_cycle: next })
+      .eq("id", user.id)
+      .select("id, username, friend_code, current_cycle, display_name, avatar_url")
+      .single();
+    if (error || !data) {
+      setSyncError("Não consegui começar o novo ciclo. Tente de novo.");
+      return;
+    }
+    setProfile(data as Profile);
+    setReadChapters({});
+    setView("check");
+    void loadProgress(next);
+  }
 
   async function handleSignOut() {
     await supabase?.auth.signOut();
@@ -285,6 +315,25 @@ export function ReadingPlan() {
 
         {view === "check" && (
           <>
+            {user && profile && totalRead >= totalChaptersCount && (
+              <section className="accent-soft mt-6 rounded-3xl p-5 text-center">
+                <p className="text-3xl" aria-hidden="true">🎉</p>
+                <h2 className="accent-text-strong mt-2 text-lg font-bold">
+                  Você leu a Bíblia inteira!
+                </h2>
+                <p className="accent-text mt-1 text-sm">
+                  Ciclo {profile.current_cycle} concluído. Que tal começar de novo?
+                  Nada é apagado — essa jornada fica guardada no seu perfil.
+                </p>
+                <Button
+                  type="button"
+                  onClick={startNewCycle}
+                  className="accent-solid mt-4 h-11 rounded-full px-6"
+                >
+                  Começar o ciclo {profile.current_cycle + 1}
+                </Button>
+              </section>
+            )}
             {user && (
               <ReadingStatsSummary
                 readChapters={readChapters}
@@ -417,6 +466,37 @@ export function ReadingPlan() {
                     </p>
                   </div>
                 </div>
+                {cycles.length > 0 && (
+                  <div className="mt-5 text-left">
+                    <h3 className="text-sm font-bold">Suas jornadas</h3>
+                    <div className="mt-2 flex flex-col gap-2">
+                      {cycles.map((entry) => {
+                        const complete = entry.chapters >= totalChaptersCount;
+                        const year = entry.finishedAt
+                          ? new Date(entry.finishedAt).getFullYear()
+                          : "";
+                        return (
+                          <div
+                            key={entry.cycle}
+                            className="flex items-center justify-between rounded-2xl bg-muted/40 px-4 py-3 text-sm"
+                          >
+                            <span className="font-semibold">
+                              Ciclo {entry.cycle}
+                              {year ? ` · ${year}` : ""}
+                            </span>
+                            <span className="text-muted-foreground">
+                              {complete
+                                ? "Bíblia completa 🎉"
+                                : entry.cycle === (profile?.current_cycle ?? 1)
+                                  ? `${percentLabel}% lida`
+                                  : `${entry.chapters} capítulos`}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
                 <Button
                   variant="ghost"
                   type="button"
