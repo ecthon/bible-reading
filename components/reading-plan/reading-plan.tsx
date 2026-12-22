@@ -473,7 +473,7 @@ export function ReadingPlan() {
             </p>
             <PixDonation />
             <p className="mt-4 text-xs text-muted-foreground">
-              Versão 0.5.0 ·{" "}
+              Versão 1.0.0 ·{" "}
               <a
                 href="/privacidade"
                 className="font-medium underline underline-offset-4"
