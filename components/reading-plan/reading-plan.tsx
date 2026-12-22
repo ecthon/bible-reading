@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { Medals } from "@/components/reading-plan/medals";
@@ -375,9 +375,10 @@ export function ReadingPlan() {
                   setTagCopied(true);
                   setTimeout(() => setTagCopied(false), 2000);
                 }}
-                className="accent-soft accent-text mt-3 rounded-full px-4 py-1.5 text-sm font-semibold"
+                className="accent-soft accent-text mt-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold" aria-label="Copiar código de amigo"
               >
-                {tagCopied ? "Código copiado ✓" : `${profile.friend_code ? `#${profile.friend_code}` : profile.username} · copiar`}
+                <span>{profile.friend_code ? `#${profile.friend_code}` : profile.username}</span>
+                <HugeiconsIcon icon={tagCopied ? Tick02Icon : Copy01Icon} size={16} strokeWidth={1.8} />
               </button>
             )}
             {user && (

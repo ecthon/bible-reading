@@ -69,7 +69,6 @@ export function Friends({
   const [friends, setFriends] = useState<FriendEntry[]>([]);
   const [selected, setSelected] = useState<FriendEntry | null>(null);
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const load = useCallback(async () => {
     const { data: rows } = await supabase
@@ -224,28 +223,6 @@ export function Friends({
 
   return (
     <section aria-label="Amigos" className="mt-6 flex flex-col gap-4">
-      {myProfile && (
-        <div className="rounded-3xl bg-card p-4 sm:p-5">
-          <h2 className="font-bold">Seu código de amigo</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Passe esse código pra alguém te adicionar.
-          </p>
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
-            <span className="min-w-0 truncate text-lg font-bold">{myProfile.friend_code ? `#${myProfile.friend_code}` : "gerando…"}</span>
-            <Button
-              type="button"
-              className="accent-solid h-10 shrink-0 rounded-full px-4"
-              onClick={async () => {
-                await navigator.clipboard.writeText(`#${myProfile.friend_code ?? ""}`);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              }}
-            >
-              {copied ? "Copiado ✓" : "Copiar"}
-            </Button>
-          </div>
-        </div>
-      )}
       <div className="rounded-3xl bg-card p-4 sm:p-5">
         <h2 className="font-bold">Adicionar amigo</h2>
         <p className="mt-1 text-sm text-muted-foreground">
