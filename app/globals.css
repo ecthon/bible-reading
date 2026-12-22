@@ -152,6 +152,14 @@ body {
 .accent-solid:hover {
   background-color: var(--a700);
 }
+/* Ambar claro: texto escuro sobre o fill para manter contraste. */
+[data-accent="amber"] .accent-solid {
+  background-color: var(--a400);
+  color: #451a03;
+}
+[data-accent="amber"] .accent-solid:hover {
+  background-color: var(--a500);
+}
 @media (prefers-color-scheme: dark) {
   .accent-soft {
     background-color: var(--a950);
