@@ -31,6 +31,13 @@ import {
   type CycleSummary,
 } from "@/lib/supabase/progress";
 import { ensureProfile, type Profile } from "@/lib/supabase/profile";
+import {
+  applyQueue,
+  enqueueMark,
+  flushQueue,
+  loadSnapshot,
+  saveSnapshot,
+} from "@/lib/offline-queue";
 
 export function ReadingPlan() {
   const [open, setOpen] = useState(false);
@@ -68,17 +75,45 @@ export function ReadingPlan() {
     [configured],
   );
 
-  const loadProgress = useCallback(async (cycle = 1) => {
+  const loadProgress = useCallback(
+    async (cycle = 1) => {
+      if (!supabase) return;
+      const { data } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const currentUser = data.user;
+      try {
+        if (currentUser) await flushQueue(supabase).catch(() => 0);
+        const progress = await fetchProgress(supabase, cycle);
+        const state = currentUser
+          ? applyQueue(progress.state, currentUser.id, cycle)
+          : progress.state;
+        setReadChapters(state);
+        setReadDates(progress.readDates);
+        if (currentUser) saveSnapshot(currentUser.id, cycle, state, progress.readDates);
+        setCycles(await fetchCycles(supabase).catch(() => []));
+        setSyncError(null);
+      } catch {
+        const snapshot = currentUser ? loadSnapshot(currentUser.id, cycle) : null;
+        if (snapshot && currentUser) {
+          setReadChapters(applyQueue(snapshot.state, currentUser.id, cycle));
+          setReadDates(snapshot.readDates);
+          setSyncError("Você está offline. Mostrando seu progresso salvo neste aparelho.");
+        } else {
+          setSyncError("Não consegui carregar seu progresso salvo.");
+        }
+      }
+    },
+    [supabase],
+  );
+
+  useEffect(() => {
     if (!supabase) return;
-    try {
-      const progress = await fetchProgress(supabase, cycle);
-      setReadChapters(progress.state);
-      setReadDates(progress.readDates);
-      setCycles(await fetchCycles(supabase).catch(() => []));
-      setSyncError(null);
-    } catch {
-      setSyncError("Não consegui carregar seu progresso salvo.");
-    }
+    const onOnline = () => {
+      void flushQueue(supabase).then((remaining) => {
+        if (remaining === 0) setSyncError(null);
+      });
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
   }, [supabase]);
 
   useEffect(() => {
@@ -159,15 +194,15 @@ export function ReadingPlan() {
       );
       setSyncError(null);
     } catch {
-      setReadChapters((current) => ({
-        ...current,
-        [book.abbreviation]: {
-          ...current[book.abbreviation],
-          [chapter]: wasRead,
-        },
-      }));
+      enqueueMark({
+        userId: user.id,
+        book: book.abbreviation,
+        chapter,
+        read: !wasRead,
+        cycle: profile?.current_cycle ?? 1,
+      });
       setSyncError(
-        "Não consegui salvar. Verifique sua conexão e tente de novo.",
+        "Sem conexão: marcação guardada neste aparelho e sincroniza quando a internet voltar.",
       );
     }
   }
