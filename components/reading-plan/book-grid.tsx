@@ -41,7 +41,7 @@ export function BookGrid({
                 done
                   ? "accent-solid"
                   : partial
-                    ? "accent-soft accent-text accent-soft-hover"
+                    ? "accent-soft accent-text accent-soft-hover ring-1 ring-inset accent-border"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
               }`}
               aria-label={`Abrir ${book.name}, ${stateLabel}`}
@@ -52,9 +52,9 @@ export function BookGrid({
               {done && (
                 <HugeiconsIcon
                   icon={Tick02Icon}
-                  size={12}
+                  size={10}
                   strokeWidth={2.4}
-                  className="absolute right-1 top-1"
+                  className="absolute right-1.5 top-1.5"
                 />
               )}
               {partial && (
