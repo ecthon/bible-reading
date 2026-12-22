@@ -76,9 +76,9 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
           if (!open) setSelected(null);
         }}
       >
-        <DrawerContent className="border-none rounded-t-2xl">
+        <DrawerContent className="min-h-[62dvh] border-none rounded-t-2xl">
           {current ? (
-            <div className="mx-auto w-full max-w-sm px-5 pb-8 text-center">
+            <div className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-center px-5 pb-10 text-center">
               <DrawerHeader className="sr-only">
                 <DrawerTitle>{current.medal.nome}</DrawerTitle>
                 <DrawerDescription>{current.medal.descricao}</DrawerDescription>
@@ -90,8 +90,8 @@ export function Medals({ readChapters }: { readChapters: ReadingState }) {
                     : "/api/medalha/bloqueada"
                 }
                 alt={current.medal.nome}
-                width={180}
-                height={180}
+                width={220}
+                height={220}
                 className="mx-auto rounded-3xl"
               />
               <h3 className="mt-4 text-xl font-bold">{current.medal.nome}</h3>
