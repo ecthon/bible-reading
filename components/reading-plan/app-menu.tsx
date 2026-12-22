@@ -105,7 +105,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
         <Button
           variant="ghost"
           size="icon"
-          className="size-11 rounded-full p-0 ring-1 ring-zinc-200/80 transition focus-visible:ring-2 dark:ring-zinc-800 "
+          className="size-11 rounded-full bg-card p-0 shadow-sm transition hover:bg-muted focus-visible:ring-2"
           aria-label="Abrir menu"
           type="button"
         >
