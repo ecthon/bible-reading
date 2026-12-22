@@ -15,11 +15,22 @@ export type ProgressData = {
 export async function fetchProgress(
   supabase: SupabaseClient,
 ): Promise<ProgressData> {
-  const { data, error } = await supabase
-    .from("reading_progress")
-    .select("book, chapter, read_at");
-
-  if (error) throw error;
+  // Pagina: o Supabase devolve no maximo 1000 linhas por consulta e a
+  // Biblia tem 1189 capitulos — sem paginar, o progresso trava em ~84%.
+  const rows: ProgressRow[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("reading_progress")
+      .select("book, chapter, read_at")
+      .order("book")
+      .order("chapter")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    rows.push(...((data ?? []) as ProgressRow[]));
+    if (!data || data.length < pageSize) break;
+  }
+  const data = rows;
 
   const state: ReadingState = {};
   const readDates: string[] = [];
@@ -40,7 +51,7 @@ export async function setChapterRead(
   if (read) {
     const { error } = await supabase.from("reading_progress").upsert(
       { user_id: userId, book, chapter },
-      { onConflict: "user_id,book,chapter" },
+      { onConflict: "user_id,book,chapter", ignoreDuplicates: true },
     );
     if (error) throw error;
   } else {
