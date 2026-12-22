@@ -111,17 +111,6 @@ export function AuthForm() {
             />
           </div>
         )}
-        {mode === "criar" && (
-          <input
-            className={inputClass}
-            placeholder="Código de amigo (ex.: ecthon) — opcional"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
-            pattern="@?[a-zA-Z0-9_.]{2,32}"
-            title="2 a 32 caracteres: letras, números, ponto ou underline"
-          />
-        )}
         <input
           className={inputClass}
           type="email"
