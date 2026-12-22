@@ -331,9 +331,9 @@ export function Friends({
       </div>
 
       <Drawer open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DrawerContent className="border-none rounded-t-3xl">
+        <DrawerContent className="h-[85dvh] border-none rounded-t-3xl">
           {selected && selectedStats && (
-            <div className="mx-auto w-full max-w-md px-5 pb-8 pt-2 text-center">
+            <div className="mx-auto w-full max-w-md overflow-y-auto px-5 pb-8 pt-2 text-center">
               <Avatar className="mx-auto size-20">
                 {selected.profile.avatar_url && (
                   <AvatarImage src={selected.profile.avatar_url} />
