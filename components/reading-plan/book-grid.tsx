@@ -1,3 +1,5 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import type { Book, ReadingState } from "@/lib/reading-plan";
 
@@ -24,24 +26,40 @@ export function BookGrid({
           ).filter(Boolean).length;
           const done = read >= book.chapters;
           const partial = read > 0 && !done;
+          const stateLabel = done
+            ? "concluído"
+            : partial
+              ? `em progresso, ${read} de ${book.chapters} capítulos`
+              : "não iniciado";
           return (
             <Button
               key={book.abbreviation}
               type="button"
               variant="ghost"
               size="sm"
-              className={`h-11 w-full rounded-xl text-[13px] font-semibold ${
+              className={`relative h-11 w-full rounded-xl text-[13px] font-semibold ${
                 done
-                  ? "accent-soft accent-text accent-soft-hover"
+                  ? "accent-solid"
                   : partial
-                    ? "accent-soft accent-text"
-                    : "bg-muted/70 hover:bg-muted"
+                    ? "accent-soft accent-text accent-soft-hover"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
               }`}
-              aria-label={`Abrir ${book.name}`}
-              title={book.name}
+              aria-label={`Abrir ${book.name}, ${stateLabel}`}
+              title={`${book.name} · ${stateLabel}`}
               onClick={() => onSelect(book)}
             >
               {book.abbreviation}
+              {done && (
+                <HugeiconsIcon
+                  icon={Tick02Icon}
+                  size={12}
+                  strokeWidth={2.4}
+                  className="absolute right-1 top-1"
+                />
+              )}
+              {partial && (
+                <span className="accent-bar absolute bottom-1.5 size-1 rounded-full" />
+              )}
             </Button>
           );
         })}
