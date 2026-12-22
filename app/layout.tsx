@@ -14,17 +14,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Biblo",
+  title: {
+    default: "Biblo — Check de leitura da Bíblia",
+    template: "%s | Biblo",
+  },
   appleWebApp: { capable: true, title: "Biblo", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   description:
-    "Biblo — sua jornada pela Bíblia, capítulo a capítulo. Check de leitura, medalhas, amigos e ciclos.",
+    "Acompanhe sua leitura da Bíblia capítulo a capítulo, marque os capítulos concluídos, conquiste medalhas e leia com amigos.",
   metadataBase: new URL("https://www.usebiblo.com"),
+  applicationName: "Biblo",
+  authors: [{ name: "Biblo" }],
+  creator: "Biblo",
+  category: "education",
+  keywords: [
+    "check de leitura da Bíblia",
+    "plano de leitura bíblica",
+    "leitura da Bíblia",
+    "Bíblia capítulo a capítulo",
+    "acompanhar leitura bíblica",
+    "Biblo",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Biblo — sua jornada pela Bíblia",
+    title: "Biblo — Check de leitura da Bíblia",
     description:
-      "Marque os capítulos que você já leu, acompanhe seu progresso, conquiste medalhas e leia com amigos.",
-    url: "https://www.usebiblo.com",
+      "Acompanhe sua leitura da Bíblia, marque os capítulos concluídos, conquiste medalhas e leia com amigos.",
+    url: "/",
     siteName: "Biblo",
     locale: "pt_BR",
     type: "website",
@@ -40,12 +69,32 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Biblo",
+    alternateName: "Biblo — Check de leitura da Bíblia",
+    url: "https://www.usebiblo.com",
+    description:
+      "Acompanhe sua leitura da Bíblia capítulo a capítulo e compartilhe o progresso com amigos.",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    inLanguage: "pt-BR",
+  };
+
   return (
     <html
       lang="pt-BR"
       className={`${jakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><PwaRegister />{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PwaRegister />
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </body>
     </html>
   );
 }

@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade — Biblo",
+  title: "Política de Privacidade",
   description:
-    "Como o Biblo coleta, usa e protege os seus dados.",
+    "Conheça como o Biblo coleta, usa e protege os dados da sua conta e do seu progresso de leitura.",
+  alternates: {
+    canonical: "/privacidade",
+  },
 };
 
 export default function PrivacidadePage() {
