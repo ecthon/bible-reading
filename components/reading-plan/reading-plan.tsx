@@ -557,10 +557,15 @@ export function ReadingPlan() {
 
         {view === "sobre" && (
           <section className="mt-6 rounded-3xl bg-card p-5">
-            <h2 className="font-semibold">Leitura da Bíblia</h2>
+            <h2 className="font-semibold">Biblo</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Um check simples dos livros e capítulos que você já leu, com o
-              progresso salvo na sua conta e sincronizado entre aparelhos.
+              Sua jornada pela Bíblia, capítulo a capítulo: check de
+              leitura, medalhas, amigos e ciclos para reler sem perder o
+              caminho já percorrido.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              O nome vem de <em>biblion</em>, "livro" em grego — a raiz da
+              palavra Bíblia.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Feito por ecthon.

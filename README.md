@@ -1,4 +1,4 @@
-# Leitura da Bíblia
+# Biblo
 
 App de check de leitura da Bíblia: acompanhe os livros do Antigo e do Novo Testamento, marque os capítulos lidos e veja seu progresso, suas medalhas e a leitura dos seus amigos — tudo salvo na sua conta e sincronizado entre aparelhos.
 

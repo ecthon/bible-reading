@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leitura da Bíblia",
+  title: "Biblo",
   description:
-    "Acompanhe sua evolução de leitura da Bíblia, capítulo por capítulo.",
+    "Biblo — sua jornada pela Bíblia, capítulo a capítulo. Check de leitura, medalhas, amigos e ciclos.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

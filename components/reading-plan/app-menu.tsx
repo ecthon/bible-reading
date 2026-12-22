@@ -118,7 +118,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
         showCloseButton={false}
       >
         <SheetTitle className="pt-4 text-xl font-bold tracking-tight">
-          Leitura da Bíblia
+          Biblo
         </SheetTitle>
         <SheetDescription className="sr-only">
           Menu principal do aplicativo.
