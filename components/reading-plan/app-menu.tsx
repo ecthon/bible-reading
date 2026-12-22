@@ -10,7 +10,7 @@ import {
   Logout01Icon,
   Medal01Icon,
   Menu01Icon,
-  Settings01Icon,
+  CustomizeIcon,
   UserGroupIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
@@ -57,8 +57,8 @@ const tabs: { view: AppView; label: string; icon: typeof BookOpen01Icon }[] = [
   { view: "amigos", label: "Amigos", icon: UserGroupIcon },
 ];
 
-const more: { view: AppView; label: string; icon: typeof Settings01Icon }[] = [
-  { view: "configuracoes", label: "Configurações", icon: Settings01Icon },
+const more: { view: AppView; label: string; icon: typeof CustomizeIcon }[] = [
+  { view: "configuracoes", label: "Configurações", icon: CustomizeIcon },
   { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
 ];
 
@@ -72,7 +72,7 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
   function item(entry: {
     view: AppView;
     label: string;
-    icon: typeof Settings01Icon;
+    icon: typeof CustomizeIcon;
   }) {
     const Icon = entry.icon;
     const active = view === entry.view;
