@@ -295,6 +295,20 @@ export function ReadingPlan() {
               id="check-de-leitura"
               className="mt-8 w-full rounded-3xl bg-card p-4 sm:p-6"
             >
+              <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-[4px] bg-muted ring-1 ring-border" />
+                  Não iniciado
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="accent-soft size-2.5 rounded-[4px]" />
+                  Em progresso
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="accent-solid size-2.5 rounded-[4px]" />
+                  Concluído
+                </span>
+              </div>
               <div className="flex flex-col gap-6">
                 <BookGrid
                   title="Antigo Testamento"
