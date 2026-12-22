@@ -15,6 +15,7 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { BibloLogo } from "@/components/biblo-logo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -117,8 +118,8 @@ export function AppMenu({ open, onOpenChange, user, view, onNavigate, onSignOut,
         className="w-[85%] max-w-xs gap-0 px-4 pb-6 border-none rounded-r-2xl"
         showCloseButton={false}
       >
-        <SheetTitle className="pt-4 text-xl font-bold tracking-tight">
-          Biblo
+        <SheetTitle className="pt-4 text-2xl">
+          <BibloLogo />
         </SheetTitle>
         <SheetDescription className="sr-only">
           Menu principal do aplicativo.
