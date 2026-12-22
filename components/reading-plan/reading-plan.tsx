@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
+import { BibloLogo } from "@/components/biblo-logo";
 import { Medals } from "@/components/reading-plan/medals";
 import { Friends } from "@/components/reading-plan/friends";
 import { BookGrid } from "@/components/reading-plan/book-grid";
@@ -618,7 +619,7 @@ export function ReadingPlan() {
 
         {view === "sobre" && (
           <section className="mt-6 rounded-3xl bg-card p-5">
-            <h2 className="font-semibold">Biblo</h2>
+            <h2 className="text-3xl"><BibloLogo /></h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Sua jornada pela Bíblia, capítulo a capítulo: check de
               leitura, medalhas, amigos e ciclos para reler sem perder o
