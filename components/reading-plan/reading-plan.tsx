@@ -86,16 +86,14 @@ export function ReadingPlan() {
 
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);
-      if (data.user) void loadProgress();
+      // O progresso carrega depois do perfil, ja no ciclo atual.
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) {
-        void loadProgress();
-      } else {
+      if (!session?.user) {
         setReadChapters({});
         setReadDates([]);
       }
@@ -228,9 +226,7 @@ export function ReadingPlan() {
     ensureProfile(supabase, user)
       .then((loaded) => {
         setProfile(loaded);
-        if (loaded && loaded.current_cycle > 1) {
-          void loadProgress(loaded.current_cycle);
-        }
+        void loadProgress(loaded?.current_cycle ?? 1);
       })
       .catch(() => setProfile(null));
   }, [supabase, user, loadProgress]);
