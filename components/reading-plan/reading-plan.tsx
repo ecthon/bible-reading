@@ -10,6 +10,7 @@ import { BibloLogo } from "@/components/biblo-logo";
 import { Medals } from "@/components/reading-plan/medals";
 import { Friends } from "@/components/reading-plan/friends";
 import { BookGrid } from "@/components/reading-plan/book-grid";
+import { HomeBanner } from "@/components/reading-plan/home-banner";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -356,6 +357,8 @@ export function ReadingPlan() {
           />
           </div>
         </header>
+
+        {view === "check" && <HomeBanner />}
 
         {!user && view === "check" && (
           <p className="mt-6 rounded-3xl bg-card p-4 text-sm">
