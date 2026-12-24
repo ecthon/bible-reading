@@ -99,11 +99,21 @@ export function Friends({
       if (!profile) continue;
       let state: ReadingState = {};
       if (friendship.status === "accepted") {
-        const { data: progress } = await supabase.rpc("friend_progress", {
-          friend_id: otherId,
-        });
-        for (const row of (progress ?? []) as { book: string; chapter: number }[]) {
-          state[row.book] = { ...(state[row.book] ?? {}), [row.chapter]: true };
+        // O Supabase devolve no máximo 1.000 linhas por consulta e a
+        // Bíblia tem 1.189 capítulos: sem paginar, amigo acima de 84%
+        // aparecia travado em 84%. Busca em páginas até acabar.
+        const pageSize = 1000;
+        for (let from = 0; ; from += pageSize) {
+          const { data: progress } = await supabase
+            .rpc("friend_progress", { friend_id: otherId })
+            .order("book")
+            .order("chapter")
+            .range(from, from + pageSize - 1);
+          const rows = (progress ?? []) as { book: string; chapter: number }[];
+          for (const row of rows) {
+            state[row.book] = { ...(state[row.book] ?? {}), [row.chapter]: true };
+          }
+          if (rows.length < pageSize) break;
         }
       }
       entries.push({ profile, friendship, state });
