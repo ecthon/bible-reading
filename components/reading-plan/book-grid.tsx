@@ -39,7 +39,7 @@ export function BookGrid({
               size="sm"
               className={`relative h-11 w-full rounded-xl text-[13px] font-semibold ${
                 done
-                  ? "accent-solid"
+                  ? "accent-done"
                   : partial
                     ? "accent-soft accent-text accent-soft-hover ring-1 ring-inset accent-border"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
