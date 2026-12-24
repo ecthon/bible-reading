@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon, Copy01Icon, FireIcon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, Copy01Icon, CustomizeIcon, FireIcon, InformationCircleIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { BibloLogo } from "@/components/biblo-logo";
@@ -12,7 +12,8 @@ import { Friends } from "@/components/reading-plan/friends";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { HomeBanner } from "@/components/reading-plan/home-banner";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
-import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
+import type { AppView } from "@/components/reading-plan/app-menu";
+import { BottomNav } from "@/components/reading-plan/bottom-nav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,7 +52,6 @@ export function ReadingPlan() {
   const [user, setUser] = useState<User | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [view, setView] = useState<AppView>("check");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [greeting, setGreeting] = useState("Olá");
   const [friendsCount, setFriendsCount] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
@@ -398,7 +398,7 @@ export function ReadingPlan() {
 
   return (
     <main className="min-h-screen" data-accent={accent}>
-      <div className="mx-auto w-full max-w-md px-4 py-8 sm:max-w-xl sm:px-6 md:max-w-2xl md:px-8 lg:py-12">
+      <div className="mx-auto w-full max-w-md px-4 pb-32 pt-8 sm:max-w-xl sm:px-6 md:max-w-2xl md:px-8 lg:pt-12">
         <header className="flex w-full items-center gap-3">
           <button
             type="button"
@@ -420,17 +420,6 @@ export function ReadingPlan() {
             <p className="text-sm text-muted-foreground">
               {titles[view].subtitle}
             </p>
-          </div>
-          <div className="ml-auto">
-          <AppMenu
-            open={menuOpen}
-            onOpenChange={setMenuOpen}
-            user={user}
-            view={view}
-            onNavigate={setView}
-            onSignOut={handleSignOut}
-            percentLabel={percentLabel}
-          />
           </div>
         </header>
 
@@ -552,15 +541,7 @@ export function ReadingPlan() {
 
         {view === "perfil" && (
           <>
-          <button
-            type="button"
-            onClick={() => setView("check")}
-            className="mt-6 flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-foreground"
-          >
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={1.8} />
-            Voltar
-          </button>
-          <section className="mt-4 rounded-3xl bg-card p-5 text-center">
+          <section className="mt-6 rounded-3xl bg-card p-5 text-center">
             <Avatar className="mx-auto size-20">
               {avatarUrl && <AvatarImage src={avatarUrl} />}
               <AvatarFallback className="accent-soft text-xl font-bold accent-text ">
@@ -638,6 +619,24 @@ export function ReadingPlan() {
                     </div>
                   </div>
                 )}
+                <div className="mt-6 flex flex-col gap-1 text-left">
+                  {(
+                    [
+                      { view: "configuracoes", label: "Configurações", icon: CustomizeIcon },
+                      { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
+                    ] as const
+                  ).map((entry) => (
+                    <button
+                      key={entry.view}
+                      type="button"
+                      onClick={() => setView(entry.view)}
+                      className="flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium transition hover:bg-muted/60"
+                    >
+                      <HugeiconsIcon icon={entry.icon} size={20} strokeWidth={1.8} />
+                      {entry.label}
+                    </button>
+                  ))}
+                </div>
                 <Button
                   variant="ghost"
                   type="button"
@@ -649,13 +648,33 @@ export function ReadingPlan() {
               </>
             )}
             {!user && (
-              <Button
-                asChild
-                type="button"
-                className="mt-6 h-11 w-full rounded-full"
-              >
-                <a href="/login">Entrar ou criar conta</a>
-              </Button>
+              <>
+                <Button
+                  asChild
+                  type="button"
+                  className="mt-6 h-11 w-full rounded-full"
+                >
+                  <a href="/login">Entrar ou criar conta</a>
+                </Button>
+                <div className="mt-4 flex flex-col gap-1 text-left">
+                  {(
+                    [
+                      { view: "configuracoes", label: "Configurações", icon: CustomizeIcon },
+                      { view: "sobre", label: "Sobre", icon: InformationCircleIcon },
+                    ] as const
+                  ).map((entry) => (
+                    <button
+                      key={entry.view}
+                      type="button"
+                      onClick={() => setView(entry.view)}
+                      className="flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium transition hover:bg-muted/60"
+                    >
+                      <HugeiconsIcon icon={entry.icon} size={20} strokeWidth={1.8} />
+                      {entry.label}
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
           </section>
           </>
@@ -663,7 +682,15 @@ export function ReadingPlan() {
 
         {view === "configuracoes" && (
           <>
-          <section className="mt-6 rounded-3xl bg-card p-5">
+          <button
+            type="button"
+            onClick={() => setView("perfil")}
+            className="mt-6 flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-foreground"
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={1.8} />
+            Perfil
+          </button>
+          <section className="mt-4 rounded-3xl bg-card p-5">
             <h2 className="font-semibold">Tema</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Automático segue o claro/escuro do aparelho.
@@ -728,7 +755,16 @@ export function ReadingPlan() {
         )}
 
         {view === "sobre" && (
-          <section className="mt-6 rounded-3xl bg-card p-5">
+          <>
+          <button
+            type="button"
+            onClick={() => setView("perfil")}
+            className="mt-6 flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-foreground"
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={1.8} />
+            Perfil
+          </button>
+          <section className="mt-4 rounded-3xl bg-card p-5">
             <h2 className="text-3xl"><BibloLogo /></h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Sua jornada pela Bíblia, capítulo a capítulo: check de
@@ -753,8 +789,15 @@ export function ReadingPlan() {
               </a>
             </p>
           </section>
+          </>
         )}
       </div>
+      <BottomNav
+        view={view}
+        onNavigate={setView}
+        avatarUrl={avatarUrl}
+        displayName={displayName}
+      />
       {newMedal && (
         <button
           type="button"
