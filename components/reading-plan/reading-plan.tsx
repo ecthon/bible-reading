@@ -11,6 +11,7 @@ import { Medals } from "@/components/reading-plan/medals";
 import { Friends } from "@/components/reading-plan/friends";
 import { BookGrid } from "@/components/reading-plan/book-grid";
 import { HomeBanner } from "@/components/reading-plan/home-banner";
+import { CycleCompleteCard } from "@/components/reading-plan/cycle-complete-card";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
 import { UserAvatar } from "@/components/user-avatar";
@@ -465,23 +466,10 @@ export function ReadingPlan() {
         {view === "check" && (
           <>
             {user && profile && totalRead >= totalChaptersCount && (
-              <section className="accent-soft mt-6 rounded-3xl p-5 text-center">
-                <p className="text-3xl" aria-hidden="true">🎉</p>
-                <h2 className="accent-text-strong mt-2 text-lg font-bold">
-                  Você leu a Bíblia inteira!
-                </h2>
-                <p className="accent-text mt-1 text-sm">
-                  Ciclo {profile.current_cycle} concluído. Que tal começar de novo?
-                  Nada é apagado — essa jornada fica guardada no seu perfil.
-                </p>
-                <Button
-                  type="button"
-                  onClick={startNewCycle}
-                  className="accent-solid mt-4 h-11 rounded-full px-6"
-                >
-                  Começar o ciclo {profile.current_cycle + 1}
-                </Button>
-              </section>
+              <CycleCompleteCard
+                cycle={profile.current_cycle}
+                onStartNext={startNewCycle}
+              />
             )}
             {user && (
               <ReadingStatsSummary
