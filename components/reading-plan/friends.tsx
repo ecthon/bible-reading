@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -84,7 +84,7 @@ export function Friends({
     const { data: profiles } = otherIds.length
       ? await supabase
           .from("profiles")
-          .select("id, username, friend_code, current_cycle, display_name, avatar_url")
+          .select("id, username, friend_code, current_cycle, display_name, avatar_url, avatar_style")
           .in("id", otherIds)
       : { data: [] };
     const byId = new Map(
@@ -159,7 +159,7 @@ export function Friends({
     }
     const { data } = await supabase
       .from("profiles")
-      .select("id, username, friend_code, current_cycle, display_name, avatar_url")
+      .select("id, username, friend_code, current_cycle, display_name, avatar_url, avatar_style")
       .eq("friend_code", code)
       .maybeSingle();
     if (!data) {
@@ -218,12 +218,13 @@ export function Friends({
   function personRow(profile: Profile, subtitle: string) {
     return (
       <div className="flex min-w-0 items-center gap-3">
-        <Avatar className="size-11 shrink-0">
-          {profile.avatar_url && <AvatarImage src={profile.avatar_url} />}
-          <AvatarFallback className="accent-soft text-sm font-bold accent-text">
-            {(profile.display_name ?? profile.username).slice(0, 1).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar
+          src={profile.avatar_url}
+          seed={profile.id}
+          style={profile.avatar_style}
+          name={profile.display_name ?? profile.username}
+          className="size-11 shrink-0"
+        />
         <div className="min-w-0">
           <p className="truncate font-semibold">
             {profile.display_name ?? profile.username}
@@ -349,16 +350,13 @@ export function Friends({
         <DrawerContent className="h-[85dvh] border-none rounded-t-3xl">
           {selected && selectedStats && (
             <div className="mx-auto w-full max-w-md overflow-y-auto px-5 pb-8 pt-2 text-center">
-              <Avatar className="mx-auto size-20">
-                {selected.profile.avatar_url && (
-                  <AvatarImage src={selected.profile.avatar_url} />
-                )}
-                <AvatarFallback className="accent-soft text-xl font-bold accent-text">
-                  {(selected.profile.display_name ?? selected.profile.username)
-                    .slice(0, 1)
-                    .toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
+              <UserAvatar
+                src={selected.profile.avatar_url}
+                seed={selected.profile.id}
+                style={selected.profile.avatar_style}
+                name={selected.profile.display_name ?? selected.profile.username}
+                className="mx-auto size-20"
+              />
               <DrawerTitle className="mt-4 text-xl font-bold">
                 {selected.profile.display_name ?? `${selected.profile.friend_code ? `#${selected.profile.friend_code}` : selected.profile.username}`}
               </DrawerTitle>
