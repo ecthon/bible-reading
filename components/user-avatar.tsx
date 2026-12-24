@@ -23,7 +23,7 @@ export function UserAvatar({ src, seed, style, name, className }: UserAvatarProp
       <AvatarImage
         src={src ?? fallback}
         alt={name}
-        className={src ? undefined : "accent-soft dark:invert"}
+        className={src ? undefined : "bg-white dark:invert"}
       />
       <AvatarFallback className="accent-soft font-bold accent-text">
         {name.slice(0, 1).toUpperCase() || "?"}
