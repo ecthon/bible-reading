@@ -1,5 +1,7 @@
 "use client";
 
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FireIcon } from "@hugeicons/core-free-icons";
 import {
   newTestamentBooks,
   oldTestamentBooks,
@@ -126,7 +128,8 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
           {booksDone}{" "}
           {booksDone === 1 ? "livro concluído" : "livros concluídos"}
         </span>
-        <span className="rounded-full accent-soft px-3 py-1 font-medium accent-text ">
+        <span className="inline-flex items-center gap-1 rounded-full accent-soft px-3 py-1 font-medium accent-text">
+          <HugeiconsIcon icon={FireIcon} size={16} className="text-orange-500" />
           {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
         </span>
       </div>
@@ -158,6 +161,11 @@ export function ReadingStatsSummary({
       {streak > 0 && (
         <>
           {" · "}
+          <HugeiconsIcon
+            icon={FireIcon}
+            size={16}
+            className="inline align-[-3px] text-orange-500"
+          />{" "}
           {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
         </>
       )}
