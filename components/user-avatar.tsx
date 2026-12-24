@@ -15,7 +15,7 @@ type UserAvatarProps = {
 /** Foto quando existe; senao, rostinho estilo Notion fixo da pessoa. */
 export function UserAvatar({ src, seed, style, name, className }: UserAvatarProps) {
   const fallback = useMemo(
-    () => notionAvatarDataUri(seed, style ?? "neutro"),
+    () => notionAvatarDataUri(seed, style ?? "masculino"),
     [seed, style],
   );
   return (

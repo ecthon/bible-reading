@@ -1,7 +1,7 @@
 import { createAvatar } from "@dicebear/core";
 import { notionists } from "@dicebear/collection";
 
-export type AvatarStyle = "masculino" | "feminino" | "neutro";
+export type AvatarStyle = "masculino" | "feminino";
 
 const MASCULINE_HAIR = [
   "variant01","variant03","variant05","variant06","variant07","variant09",
@@ -21,14 +21,12 @@ const FEMININE_HAIR = [
 ] as const;
 
 /** Rostinho estilo Notion (DiceBear notionists), fixo por pessoa. */
-export function notionAvatarDataUri(seed: string, style: AvatarStyle = "neutro") {
+export function notionAvatarDataUri(seed: string, style: AvatarStyle = "masculino") {
   return createAvatar(notionists, {
     seed,
-    ...(style === "masculino"
-      ? { hair: [...MASCULINE_HAIR], beardProbability: 35 }
-      : style === "feminino"
-        ? { hair: [...FEMININE_HAIR], beardProbability: 0 }
-        : {}),
+    ...(style === "feminino"
+      ? { hair: [...FEMININE_HAIR], beardProbability: 0 }
+      : { hair: [...MASCULINE_HAIR], beardProbability: 35 }),
     gestureProbability: 0,
     bodyIconProbability: 0,
   }).toDataUri();

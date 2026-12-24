@@ -599,12 +599,11 @@ export function ReadingPlan() {
                 {!avatarUrl && profile && (
                   <div className="mt-5">
                     <p className="text-sm font-semibold">Meu avatar</p>
-                    <div className="mt-2 grid grid-cols-3 gap-2 rounded-2xl bg-muted p-1">
+                    <div className="mt-2 grid grid-cols-2 gap-2 rounded-2xl bg-muted p-1">
                       {(
                         [
                           { value: "masculino", label: "Masculino" },
                           { value: "feminino", label: "Feminino" },
-                          { value: "neutro", label: "Neutro" },
                         ] as const
                       ).map((option) => (
                         <button
@@ -711,7 +710,7 @@ export function ReadingPlan() {
             <p className="mt-1 text-sm text-muted-foreground">
               Automático segue o claro/escuro do aparelho.
             </p>
-            <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-muted p-1">
+            <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-muted p-1">
               {(
                 [
                   { value: "auto", label: "Automático" },
