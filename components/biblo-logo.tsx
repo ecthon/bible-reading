@@ -2,17 +2,23 @@ type BibloLogoProps = {
   className?: string;
 };
 
-/**
- * Logo oficial do Biblo (imagem original, fundo transparente).
- * No tema escuro, inverte o preto para branco mantendo o ponto laranja.
- */
+/** Logo oficial do Biblo: versao preta no claro, branca no escuro. */
 export function BibloLogo({ className }: BibloLogoProps) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/api/logo"
-      alt="Biblo"
-      className={`h-[1em] w-auto dark:[filter:invert(1)_hue-rotate(180deg)] ${className ?? ""}`}
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-black.svg"
+        alt="Biblo"
+        className={`h-[1em] w-auto dark:hidden ${className ?? ""}`}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo-white.svg"
+        alt="Biblo"
+        aria-hidden="true"
+        className={`hidden h-[1em] w-auto dark:block ${className ?? ""}`}
+      />
+    </>
   );
 }
