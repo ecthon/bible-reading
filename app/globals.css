@@ -147,6 +147,14 @@ body {
 .accent-border {
   border-color: var(--a200);
 }
+/* Livro concluido: tint pastel da cor, sem fill solido pesado. */
+.accent-done {
+  background-color: var(--a200);
+  color: var(--a900);
+}
+.accent-done:hover {
+  background-color: var(--a300);
+}
 .accent-solid {
   background-color: var(--a600);
   color: #fff;
@@ -180,5 +188,12 @@ body {
   }
   .accent-border {
     border-color: var(--a900);
+  }
+  .accent-done {
+    background-color: var(--a900);
+    color: var(--a300);
+  }
+  .accent-done:hover {
+    background-color: color-mix(in srgb, var(--a900) 75%, var(--a700));
   }
 }

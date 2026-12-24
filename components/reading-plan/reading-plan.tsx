@@ -495,7 +495,7 @@ export function ReadingPlan() {
                   Em progresso
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="accent-solid size-2.5 rounded-[4px]" />
+                  <span className="accent-done size-2.5 rounded-[4px]" />
                   Concluído
                 </span>
               </div>
