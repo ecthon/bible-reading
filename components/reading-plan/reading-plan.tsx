@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon, Copy01Icon, FireIcon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ContrastIcon, Copy01Icon, FireIcon, Moon02Icon, Sun03Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { BibloLogo } from "@/components/biblo-logo";
@@ -13,7 +13,8 @@ import { BookGrid } from "@/components/reading-plan/book-grid";
 import { HomeBanner } from "@/components/reading-plan/home-banner";
 import { BooksDrawer } from "@/components/reading-plan/books-drawer";
 import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/user-avatar";
+import type { AvatarStyle } from "@/lib/avatar";
 import { Button } from "@/components/ui/button";
 import {
   currentStreak,
@@ -104,6 +105,12 @@ export function ReadingPlan() {
       (value === "auto" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.classList.toggle("dark", dark);
+  }
+
+  async function changeAvatarStyle(value: AvatarStyle) {
+    if (!supabase || !user || !profile) return;
+    setProfile({ ...profile, avatar_style: value });
+    await supabase.from("profiles").update({ avatar_style: value }).eq("id", user.id);
   }
 
   function changeAccent(value: string) {
@@ -377,7 +384,7 @@ export function ReadingPlan() {
       .from("profiles")
       .update({ current_cycle: next })
       .eq("id", user.id)
-      .select("id, username, friend_code, current_cycle, display_name, avatar_url")
+      .select("id, username, friend_code, current_cycle, display_name, avatar_url, avatar_style")
       .single();
     if (error || !data) {
       setSyncError("Não consegui começar o novo ciclo. Tente de novo.");
@@ -406,12 +413,13 @@ export function ReadingPlan() {
             aria-label="Abrir perfil"
             className="shrink-0 rounded-full ring-1 ring-zinc-200/80 transition focus-visible:ring-2 dark:ring-zinc-800"
           >
-            <Avatar className="size-12">
-              {avatarUrl && <AvatarImage src={avatarUrl} />}
-              <AvatarFallback className="accent-soft text-base font-bold accent-text">
-                {displayName.slice(0, 1).toUpperCase() || "?"}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              src={avatarUrl}
+              seed={user?.id ?? "visitante"}
+              style={profile?.avatar_style}
+              name={displayName}
+              className="size-12"
+            />
           </button>
           <div className="flex min-w-0 flex-col gap-0">
             <h1 className="truncate text-xl font-bold">
@@ -561,12 +569,13 @@ export function ReadingPlan() {
             Voltar
           </button>
           <section className="mt-4 rounded-3xl bg-card p-5 text-center">
-            <Avatar className="mx-auto size-20">
-              {avatarUrl && <AvatarImage src={avatarUrl} />}
-              <AvatarFallback className="accent-soft text-xl font-bold accent-text ">
-                {displayName.slice(0, 1).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              src={avatarUrl}
+              seed={user?.id ?? "visitante"}
+              style={profile?.avatar_style}
+              name={displayName}
+              className="mx-auto size-20"
+            />
             <h2 className="mt-4 text-xl font-bold">{displayName}</h2>
             {user?.email && (
               <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
@@ -587,6 +596,39 @@ export function ReadingPlan() {
             )}
             {user && (
               <>
+                {!avatarUrl && profile && (
+                  <div className="mt-5">
+                    <p className="text-sm font-semibold">Meu avatar</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 rounded-2xl bg-muted p-1">
+                      {(
+                        [
+                          { value: "masculino", label: "Masculino" },
+                          { value: "feminino", label: "Feminino" },
+                        ] as const
+                      ).map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          onClick={() => changeAvatarStyle(option.value)}
+                          aria-pressed={profile.avatar_style === option.value}
+                          className={`flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-xs font-medium transition ${
+                            profile.avatar_style === option.value
+                              ? "bg-card shadow-sm"
+                              : "text-muted-foreground"
+                          }`}
+                        >
+                          <UserAvatar
+                            seed={user.id}
+                            style={option.value}
+                            name={option.label}
+                            className="size-10"
+                          />
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <div className="mt-5 grid grid-cols-3 gap-2 rounded-3xl bg-muted/40 px-2 py-4 text-center">
                   <div className="px-2 py-1">
                     <p className="font-bold tabular-nums accent-text">{percentLabel}%</p>
@@ -671,9 +713,9 @@ export function ReadingPlan() {
             <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-muted p-1">
               {(
                 [
-                  { value: "auto", label: "Automático" },
-                  { value: "light", label: "Claro" },
-                  { value: "dark", label: "Escuro" },
+                  { value: "auto", label: "Automático", icon: ContrastIcon },
+                  { value: "light", label: "Claro", icon: Sun03Icon },
+                  { value: "dark", label: "Escuro", icon: Moon02Icon },
                 ] as const
               ).map((option) => (
                 <button
@@ -681,13 +723,15 @@ export function ReadingPlan() {
                   type="button"
                   onClick={() => changeTheme(option.value)}
                   aria-pressed={theme === option.value}
-                  className={`h-10 rounded-xl text-sm font-medium transition ${
+                  aria-label={option.label}
+                  title={option.label}
+                  className={`flex h-11 items-center justify-center rounded-xl transition ${
                     theme === option.value
                       ? "bg-card shadow-sm"
                       : "text-muted-foreground"
                   }`}
                 >
-                  {option.label}
+                  <HugeiconsIcon icon={option.icon} size={22} strokeWidth={1.8} />
                 </button>
               ))}
             </div>
@@ -699,20 +743,25 @@ export function ReadingPlan() {
             </p>
             <div className="mt-4 flex gap-3">
               {[
-                { value: "indigo", label: "Índigo", color: "#6366f1" },
-                { value: "emerald", label: "Verde", color: "#10b981" },
-                { value: "amber", label: "Âmbar", color: "#f59e0b" },
-                { value: "rose", label: "Rosa", color: "#f43f5e" },
+                { value: "indigo", label: "Índigo", color: "#6366f1", tint: "#e0e7ff" },
+                { value: "emerald", label: "Verde", color: "#10b981", tint: "#d1fae5" },
+                { value: "amber", label: "Âmbar", color: "#f59e0b", tint: "#fef3c7" },
+                { value: "rose", label: "Rosa", color: "#f43f5e", tint: "#ffe4e6" },
               ].map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => changeAccent(option.value)}
                   aria-pressed={accent === option.value}
-                  className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium ring-1 transition ${
+                  style={
                     accent === option.value
-                      ? "ring-2 ring-zinc-400"
-                      : "ring-zinc-100 hover:ring-zinc-200 dark:ring-zinc-800"
+                      ? { backgroundColor: option.tint }
+                      : undefined
+                  }
+                  className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium transition ${
+                    accent === option.value
+                      ? "text-zinc-900"
+                      : "hover:bg-muted/60"
                   }`}
                 >
                   <span
