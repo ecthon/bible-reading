@@ -1,7 +1,7 @@
 "use client";
 
 import { HugeiconsIcon } from "@hugeicons/react";
-import { FireIcon } from "@hugeicons/core-free-icons";
+import { BookCheckIcon, FireIcon } from "@hugeicons/core-free-icons";
 import {
   newTestamentBooks,
   oldTestamentBooks,
@@ -124,7 +124,8 @@ export function ReadingStats({ readChapters, readDates }: ReadingStatsProps) {
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2 text-sm">
-        <span className="rounded-full accent-soft px-3 py-1 font-medium accent-text ">
+        <span className="inline-flex items-center gap-1 rounded-full accent-soft px-3 py-1 font-medium accent-text">
+          <HugeiconsIcon icon={BookCheckIcon} size={16} />
           {booksDone}{" "}
           {booksDone === 1 ? "livro concluído" : "livros concluídos"}
         </span>
