@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, Copy01Icon, FireIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { medals, medalProgress, type Medal } from "@/lib/medalhas";
 import { PixDonation } from "@/components/reading-plan/pix-donation";
 import { BibloLogo } from "@/components/biblo-logo";
@@ -267,7 +267,7 @@ export function ReadingPlan() {
   const medalsUnlocked = medals.filter(
     (medal) => medalProgress(medal, readChapters).unlocked,
   ).length;
-  const titles: Record<AppView, { title: string; subtitle: string }> = {
+  const titles: Record<AppView, { title: string; subtitle: React.ReactNode }> = {
     check: {
       title: firstName ? `${greeting}, ${firstName}` : `${greeting}!`,
       subtitle: "Marque os capítulos que você já leu",
@@ -277,7 +277,12 @@ export function ReadingPlan() {
       subtitle: !user
         ? "Seu progresso de leitura"
         : streak > 0
-          ? `🔥 ${streak} ${streak === 1 ? "dia seguido" : "dias seguidos"} de leitura`
+          ? (
+              <span className="inline-flex items-center gap-1">
+                <HugeiconsIcon icon={FireIcon} size={16} className="text-orange-500" />
+                {streak} {streak === 1 ? "dia seguido" : "dias seguidos"} de leitura
+              </span>
+            )
           : "Comece sua sequência hoje",
     },
     medalhas: {
