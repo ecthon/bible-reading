@@ -41,12 +41,12 @@ export function BottomNav({ view, onNavigate, avatarUrl, displayName }: BottomNa
               type="button"
               onClick={() => onNavigate(tab.view)}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-1 flex-col items-center gap-0.5 rounded-full px-1 py-2 text-[11px] font-medium transition ${
+              aria-label={tab.label}
+              className={`flex flex-1 items-center justify-center rounded-full px-1 py-2.5 transition ${
                 active ? "accent-soft accent-text" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <HugeiconsIcon icon={tab.icon} size={22} strokeWidth={active ? 2 : 1.7} />
-              {tab.label}
+              <HugeiconsIcon icon={tab.icon} size={24} strokeWidth={active ? 2 : 1.7} />
             </button>
           );
         })}
@@ -54,21 +54,21 @@ export function BottomNav({ view, onNavigate, avatarUrl, displayName }: BottomNa
           type="button"
           onClick={() => onNavigate("perfil")}
           aria-current={profileActive ? "page" : undefined}
-          className={`flex flex-1 flex-col items-center gap-0.5 rounded-full px-1 py-2 text-[11px] font-medium transition ${
+          aria-label="Perfil"
+          className={`flex flex-1 items-center justify-center rounded-full px-1 py-2.5 transition ${
             profileActive ? "accent-soft accent-text" : "text-muted-foreground hover:text-foreground"
           }`}
         >
           {avatarUrl ? (
-            <Avatar className="size-[22px]">
+            <Avatar className="size-6">
               <AvatarImage src={avatarUrl} />
               <AvatarFallback className="accent-soft text-[10px] font-bold accent-text">
                 {displayName.slice(0, 1).toUpperCase() || "?"}
               </AvatarFallback>
             </Avatar>
           ) : (
-            <HugeiconsIcon icon={UserIcon} size={22} strokeWidth={profileActive ? 2 : 1.7} />
+            <HugeiconsIcon icon={UserIcon} size={24} strokeWidth={profileActive ? 2 : 1.7} />
           )}
-          Perfil
         </button>
       </div>
     </nav>
