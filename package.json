@@ -18,6 +18,7 @@
     "@hugeicons/react": "^1.1.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
+    "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.88.0",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
