@@ -28,7 +28,7 @@ export function CycleCompleteCard({ cycle, onStartNext }: CycleCompleteCardProps
       <img
         src={celebrationImage}
         alt="Cone de festa soltando confetes coloridos"
-        className="mx-auto size-36 rounded-3xl object-cover sm:size-44"
+        className="mx-auto size-40 object-contain sm:size-48"
       />
       <h2 className="accent-text-strong mt-4 text-xl font-bold sm:text-2xl">
         Você leu a Bíblia inteira! 🎉
