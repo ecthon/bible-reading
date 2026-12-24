@@ -144,6 +144,39 @@ export function ReadingPlan() {
         setCycles(await fetchCycles(supabase).catch(() => []));
         setSyncError(null);
       } catch {
+        // Online mas falhando: provavel sessao expirada (401). Tenta renovar
+        // uma vez; se nao der, encerra a sessao local e pede novo login em
+        // vez de fingir que esta offline.
+        if (currentUser && navigator.onLine) {
+          const { data: refreshed } = await supabase.auth
+            .refreshSession()
+            .catch(() => ({ data: { session: null } }));
+          if (refreshed.session) {
+            try {
+              const progress = await fetchProgress(supabase, cycle);
+              const state = applyQueue(progress.state, currentUser.id, cycle);
+              setReadChapters(state);
+              setReadDates(progress.readDates);
+              saveSnapshot(currentUser.id, cycle, state, progress.readDates);
+              setCycles(await fetchCycles(supabase).catch(() => []));
+              setSyncError(null);
+              return;
+            } catch {
+              // cai pro aviso abaixo
+            }
+          }
+          await supabase.auth.signOut({ scope: "local" }).catch(() => null);
+          setUser(null);
+          const snapshot = loadSnapshot(currentUser.id, cycle);
+          if (snapshot) {
+            setReadChapters(applyQueue(snapshot.state, currentUser.id, cycle));
+            setReadDates(snapshot.readDates);
+          }
+          setSyncError(
+            "Sua sessão expirou. Entre novamente para sincronizar seu progresso.",
+          );
+          return;
+        }
         const snapshot = currentUser ? loadSnapshot(currentUser.id, cycle) : null;
         if (snapshot && currentUser) {
           setReadChapters(applyQueue(snapshot.state, currentUser.id, cycle));
