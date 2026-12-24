@@ -55,6 +55,7 @@ export function ReadingPlan() {
   const [greeting, setGreeting] = useState("Olá");
   const [friendsCount, setFriendsCount] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
+  const [theme, setTheme] = useState<"auto" | "light" | "dark">("auto");
   const [newMedal, setNewMedal] = useState<Medal | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [tagCopied, setTagCopied] = useState(false);
@@ -78,6 +79,32 @@ export function ReadingPlan() {
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
   }, [accent]);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark" || saved === "auto") {
+      setTheme(saved);
+    }
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSystemChange = () => {
+      const current = window.localStorage.getItem("theme") ?? "auto";
+      if (current === "auto") {
+        document.documentElement.classList.toggle("dark", media.matches);
+      }
+    };
+    media.addEventListener("change", onSystemChange);
+    return () => media.removeEventListener("change", onSystemChange);
+  }, []);
+
+  function changeTheme(value: "auto" | "light" | "dark") {
+    setTheme(value);
+    window.localStorage.setItem("theme", value);
+    const dark =
+      value === "dark" ||
+      (value === "auto" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+  }
 
   function changeAccent(value: string) {
     setAccent(value);
@@ -635,7 +662,37 @@ export function ReadingPlan() {
         )}
 
         {view === "configuracoes" && (
+          <>
           <section className="mt-6 rounded-3xl bg-card p-5">
+            <h2 className="font-semibold">Tema</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Automático segue o claro/escuro do aparelho.
+            </p>
+            <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-muted p-1">
+              {(
+                [
+                  { value: "auto", label: "Automático" },
+                  { value: "light", label: "Claro" },
+                  { value: "dark", label: "Escuro" },
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => changeTheme(option.value)}
+                  aria-pressed={theme === option.value}
+                  className={`h-10 rounded-xl text-sm font-medium transition ${
+                    theme === option.value
+                      ? "bg-card shadow-sm"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </section>
+          <section className="mt-4 rounded-3xl bg-card p-5">
             <h2 className="font-semibold">Cor de destaque</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Escolha a cor principal do app neste aparelho.
@@ -667,6 +724,7 @@ export function ReadingPlan() {
               ))}
             </div>
           </section>
+          </>
         )}
 
         {view === "sobre" && (

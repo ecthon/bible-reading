@@ -2,8 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* dark: vale com a classe .dark no <html> (seletor de tema), nao so sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --background: #f6f7f6;
   --card: #ffffff;
   --card-foreground: #171717;
@@ -25,8 +28,8 @@
   --radius: 0.625rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+.dark {
+  color-scheme: dark;
     --background: #0d0f14;
     --card: #141821;
     --card-foreground: #fafafa;
@@ -44,8 +47,7 @@
     --destructive: #ef4444;
     --border: #232a3a;
     --input: #232a3a;
-    --ring: #a3a3a3;
-  }
+  --ring: #a3a3a3;
 }
 
 @theme inline {
@@ -160,7 +162,7 @@ body {
 [data-accent="amber"] .accent-solid:hover {
   background-color: var(--a500);
 }
-@media (prefers-color-scheme: dark) {
+.dark {
   .accent-soft {
     background-color: var(--a950);
   }
