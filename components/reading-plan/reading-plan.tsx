@@ -16,6 +16,7 @@ import { AppMenu, type AppView } from "@/components/reading-plan/app-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
+  currentStreak,
   ReadingStats,
   ReadingStatsSummary,
 } from "@/components/reading-plan/reading-stats";
@@ -51,11 +52,23 @@ export function ReadingPlan() {
   const [syncError, setSyncError] = useState<string | null>(null);
   const [view, setView] = useState<AppView>("check");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [greeting, setGreeting] = useState("Olá");
+  const [friendsCount, setFriendsCount] = useState<number | null>(null);
+  const [streak, setStreak] = useState(0);
   const [newMedal, setNewMedal] = useState<Medal | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [tagCopied, setTagCopied] = useState(false);
   const [cycles, setCycles] = useState<CycleSummary[]>([]);
   const [accent, setAccent] = useState("indigo");
+
+  useEffect(() => {
+    setStreak(currentStreak(readDates));
+  }, [readDates]);
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    setGreeting(hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite");
+  }, []);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("accent");
@@ -238,17 +251,48 @@ export function ReadingPlan() {
     user?.email ??
     "Visitante";
   const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
+  const firstName = (() => {
+    const meta = user?.user_metadata ?? {};
+    const raw =
+      (meta.given_name as string | undefined) ??
+      (meta.first_name as string | undefined) ??
+      (meta.full_name as string | undefined) ??
+      profile?.display_name ??
+      null;
+    const first = raw?.trim().split(" ")[0];
+    return first
+      ? first.charAt(0).toUpperCase() + first.slice(1)
+      : null;
+  })();
+  const medalsUnlocked = medals.filter(
+    (medal) => medalProgress(medal, readChapters).unlocked,
+  ).length;
   const titles: Record<AppView, { title: string; subtitle: string }> = {
     check: {
-      title: "Check de leitura",
+      title: firstName ? `${greeting}, ${firstName}` : `${greeting}!`,
       subtitle: "Marque os capítulos que você já leu",
     },
     estatisticas: {
       title: "Estatísticas",
-      subtitle: "Seu progresso de leitura",
+      subtitle: !user
+        ? "Seu progresso de leitura"
+        : streak > 0
+          ? `🔥 ${streak} ${streak === 1 ? "dia seguido" : "dias seguidos"} de leitura`
+          : "Comece sua sequência hoje",
     },
-    medalhas: { title: "Medalhas", subtitle: "Suas conquistas de leitura" },
-    amigos: { title: "Amigos", subtitle: "Leitura de quem você ama" },
+    medalhas: {
+      title: "Medalhas",
+      subtitle: `${medalsUnlocked} de ${medals.length} conquistadas`,
+    },
+    amigos: {
+      title: "Amigos",
+      subtitle:
+        friendsCount === null
+          ? "Leitura de quem você ama"
+          : friendsCount === 0
+            ? "Adicione um amigo pelo código"
+            : `${friendsCount} ${friendsCount === 1 ? "amigo lendo" : "amigos lendo"} com você`,
+    },
     perfil: { title: "Perfil", subtitle: "Seus dados e sua conta" },
     configuracoes: {
       title: "Configurações",
@@ -464,7 +508,7 @@ export function ReadingPlan() {
 
         {view === "amigos" &&
           (user && supabase ? (
-            <Friends supabase={supabase} user={user} myProfile={profile} />
+            <Friends supabase={supabase} user={user} myProfile={profile} onFriendsCount={setFriendsCount} />
           ) : (
             <p className="mt-6 rounded-3xl bg-card p-4 text-sm">
               <a href="/login" className="font-medium underline underline-offset-4">

@@ -57,10 +57,12 @@ export function Friends({
   supabase,
   user,
   myProfile,
+  onFriendsCount,
 }: {
   supabase: SupabaseClient;
   user: User;
   myProfile: Profile | null;
+  onFriendsCount?: (count: number) => void;
 }) {
   const [tag, setTag] = useState("");
   const [found, setFound] = useState<Profile | null>(null);
@@ -125,6 +127,9 @@ export function Friends({
           e.friendship.addressee_id === user.id,
       ),
     );
+    onFriendsCount?.(
+      entries.filter((e) => e.friendship.status === "accepted").length,
+    );
     setFriends(
       entries
         .filter((e) => e.friendship.status === "accepted")
@@ -134,7 +139,7 @@ export function Friends({
           ),
         ),
     );
-  }, [supabase, user.id]);
+  }, [supabase, user.id, onFriendsCount]);
 
   useEffect(() => {
     load();
