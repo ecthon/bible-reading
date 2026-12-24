@@ -741,19 +741,24 @@ export function ReadingPlan() {
             </p>
             <div className="mt-4 flex gap-3">
               {[
-                { value: "indigo", label: "Índigo", color: "#6366f1" },
-                { value: "emerald", label: "Verde", color: "#10b981" },
-                { value: "amber", label: "Âmbar", color: "#f59e0b" },
-                { value: "rose", label: "Rosa", color: "#f43f5e" },
+                { value: "indigo", label: "Índigo", color: "#6366f1", tint: "#e0e7ff" },
+                { value: "emerald", label: "Verde", color: "#10b981", tint: "#d1fae5" },
+                { value: "amber", label: "Âmbar", color: "#f59e0b", tint: "#fef3c7" },
+                { value: "rose", label: "Rosa", color: "#f43f5e", tint: "#ffe4e6" },
               ].map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => changeAccent(option.value)}
                   aria-pressed={accent === option.value}
+                  style={
+                    accent === option.value
+                      ? { backgroundColor: option.tint }
+                      : undefined
+                  }
                   className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium ring-1 transition ${
                     accent === option.value
-                      ? "ring-2 ring-zinc-400"
+                      ? "text-zinc-900 ring-2 ring-zinc-400"
                       : "ring-zinc-100 hover:ring-zinc-200 dark:ring-zinc-800"
                   }`}
                 >
