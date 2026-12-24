@@ -28,7 +28,7 @@ function totalChapters(books: Book[]) {
   return books.reduce((total, book) => total + book.chapters, 0);
 }
 
-function currentStreak(readDates: string[]) {
+export function currentStreak(readDates: string[]) {
   const days = new Set(
     readDates.map((date) => {
       const parsed = new Date(date);
