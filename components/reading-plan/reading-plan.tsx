@@ -710,12 +710,12 @@ export function ReadingPlan() {
             <p className="mt-1 text-sm text-muted-foreground">
               Automático segue o claro/escuro do aparelho.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-muted p-1">
+            <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-muted p-1">
               {(
                 [
-                  { value: "auto", label: "Automático" },
-                  { value: "light", label: "Claro" },
-                  { value: "dark", label: "Escuro" },
+                  { value: "auto", label: "Automático", icon: ContrastIcon },
+                  { value: "light", label: "Claro", icon: Sun03Icon },
+                  { value: "dark", label: "Escuro", icon: Moon02Icon },
                 ] as const
               ).map((option) => (
                 <button
@@ -723,13 +723,15 @@ export function ReadingPlan() {
                   type="button"
                   onClick={() => changeTheme(option.value)}
                   aria-pressed={theme === option.value}
-                  className={`h-10 rounded-xl text-sm font-medium transition ${
+                  aria-label={option.label}
+                  title={option.label}
+                  className={`flex h-11 items-center justify-center rounded-xl transition ${
                     theme === option.value
                       ? "bg-card shadow-sm"
                       : "text-muted-foreground"
                   }`}
                 >
-                  {option.label}
+                  <HugeiconsIcon icon={option.icon} size={22} strokeWidth={1.8} />
                 </button>
               ))}
             </div>
@@ -756,10 +758,10 @@ export function ReadingPlan() {
                       ? { backgroundColor: option.tint }
                       : undefined
                   }
-                  className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium ring-1 transition ${
+                  className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-3 text-xs font-medium transition ${
                     accent === option.value
-                      ? "text-zinc-900 ring-2 ring-zinc-400"
-                      : "ring-zinc-100 hover:ring-zinc-200 dark:ring-zinc-800"
+                      ? "text-zinc-900"
+                      : "hover:bg-muted/60"
                   }`}
                 >
                   <span
